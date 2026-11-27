@@ -10,6 +10,10 @@
             var mq = window.matchMedia('(prefers-color-scheme: dark)');
             var apply = function (t) { document.documentElement.dataset.theme = t; };
             apply(saved || (mq.matches ? 'dark' : 'light'));
+            var accents = [['#2846C8','#8092E6'],['#C0283C','#E27482'],['#1F7A4D','#48D08D'],['#6A35B8','#AA88DD'],['#0F7C86','#3EC4D0'],['#C05818','#E67733'],['#B8287A','#E070B0'],['#1E2F6B','#8094DB'],['#6B7A1F','#BAD048'],['#8A4B2A','#D0855D'],['#3F5566','#8EA6B8'],['#3B3FB0','#8C8FDD']];
+            var pick = accents[Math.floor(Math.random() * accents.length)];
+            document.documentElement.style.setProperty('--accent-light', pick[0]);
+            document.documentElement.style.setProperty('--accent-dark', pick[1]);
             mq.addEventListener('change', function (e) {
                 var s = null;
                 try { s = localStorage.getItem('theme'); } catch (err) {}
@@ -18,30 +22,39 @@
         })();
     </script>
     <link rel="preload" href="material-symbols-subset.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="fonts/cmu-sans-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin>
     <style>
-        :root { --page-bg: #fafafa; --page-fg: #1a1a1a; color-scheme: light; }
+        :root {
+            color-scheme: light;
+            --bg: #ffffff; --fg: #000000; --card: #ffffff; --line: #e5e5e5; --accent: var(--accent-light, #c77700); --ok: #2f9a3a; --warn: #c77700;
+        }
         :root[data-theme="dark"] {
             color-scheme: dark;
-            --page-bg: #0f0f0f;
-            --page-fg: #ededed;
-            --color-white: #171717;
-            --color-black: #ffffff;
-            --color-neutral-50: #171717;
-            --color-neutral-100: #262626;
-            --color-neutral-200: #333333;
-            --color-neutral-300: #525252;
-            --color-neutral-400: #737373;
-            --color-neutral-500: #9a9a9a;
-            --color-neutral-600: #a8a8a8;
-            --color-neutral-700: #d0d0d0;
-            --color-neutral-900: #f5f5f5;
-            --color-emerald-50: #052e22;
-            --color-emerald-700: #6ee7b7;
-            --color-amber-50: #33240a;
-            --color-amber-700: #fcd34d;
+            --bg: #000000; --fg: #ffffff; --card: #171717; --line: #333333; --accent: var(--accent-dark, #ffbb5c); --ok: #8be07a; --warn: #ffbb5c;
         }
-        :root[data-theme="dark"] .theme-light-only, :root:not([data-theme="dark"]) .theme-dark-only { display: none; }
-        body { background-color: var(--page-bg); color: var(--page-fg); }
+        body { background-color: var(--bg); color: var(--fg); transition: background-color .3s, color .3s; }
+        :root { --ease: cubic-bezier(.2, 0, 0, 1); }
+        @property --fl { syntax: '<number>'; inherits: false; initial-value: 0; }
+        @property --fr { syntax: '<number>'; inherits: false; initial-value: 0; }
+        @keyframes enter { from { opacity: 0; transform: translateY(16px); } }
+        @keyframes pop-in { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+        @keyframes pop-out { to { opacity: 0; transform: translateY(12px) scale(.96); } }
+        @keyframes ripple { to { transform: scale(1); opacity: 0; } }
+        [data-view]:not([hidden]) { animation: enter .45s var(--ease); }
+        .modal:not([hidden]) .panel { animation: pop-in .4s var(--ease); }
+        .modal.closing .panel { animation: pop-out .2s cubic-bezier(.3, 0, .8, .15) forwards; }
+        .ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .18; transform: scale(0); pointer-events: none; animation: ripple .6s var(--ease) forwards; }
+        .track { padding-block: .5rem; margin-block: -.5rem; transition: --fl .3s, --fr .3s;
+            mask-image: linear-gradient(to right, transparent, #000 calc(var(--fl) * 2.5rem), #000 calc(100% - var(--fr) * 2.5rem), transparent); }
+        nav a { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 2px; transition: background-size .3s var(--ease); }
+        nav a:hover { background-size: 40% 2px; }
+        nav a[aria-current] { background-size: 100% 2px; }
+        @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+        /* Computer Modern Sans Serif (CMU), SIL Open Font License */
+        @font-face { font-family: 'CMU Sans Serif'; font-style: normal; font-weight: 400; src: url(fonts/cmu-sans-serif-500-roman.woff2) format('woff2'); }
+        @font-face { font-family: 'CMU Sans Serif'; font-style: italic; font-weight: 400; src: url(fonts/cmu-sans-serif-500-italic.woff2) format('woff2'); }
+        @font-face { font-family: 'CMU Sans Serif'; font-style: normal; font-weight: 700; src: url(fonts/cmu-sans-serif-700-roman.woff2) format('woff2'); }
+        @font-face { font-family: 'CMU Sans Serif'; font-style: italic; font-weight: 700; src: url(fonts/cmu-sans-serif-700-italic.woff2) format('woff2'); }
         /* Material Symbols Rounded © Google, Apache License 2.0 (subset) */
         @font-face {
             font-family: 'Material Symbols Rounded';
@@ -66,876 +79,445 @@
     </style>
     <title>Niccolo' Fineschi | Biomedical AI Researcher</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    <style type="text/tailwindcss">
+        @theme inline {
+            --color-bg: var(--bg);
+            --color-fg: var(--fg);
+            --color-card: var(--card);
+            --color-line: var(--line);
+            --color-accent: var(--accent);
+            --color-ok: var(--ok);
+            --color-warn: var(--warn);
+            --font-sans: 'CMU Sans Serif', 'Latin Modern Sans', sans-serif;
+        }
+        .title { @apply text-4xl md:text-5xl font-bold uppercase tracking-wide leading-tight; }
+        .card { @apply shrink-0 snap-start w-[min(27rem,100%)] flex flex-col justify-between gap-4 text-left rounded-lg border border-line bg-card shadow-xs hover:shadow-md p-6 cursor-pointer relative overflow-hidden transition duration-300 ease-(--ease) hover:-translate-y-1 active:scale-[.98]; }
+        .entry { @apply rounded-lg border border-line bg-card shadow-xs hover:shadow-md p-5 transition-shadow duration-300; }
+        .card-title { @apply flex items-center justify-center gap-3 font-bold; }
+        .arrow { @apply absolute top-1/2 -translate-y-1/2 z-10 size-10 rounded-full border-[1.5px] border-fg bg-bg inline-flex items-center justify-center cursor-pointer overflow-hidden hover:bg-fg/10 active:scale-90; transition: opacity .25s var(--ease), scale .25s var(--ease), background-color .2s; }
+        .arrow[data-off] { opacity: 0; scale: .6; pointer-events: none; }
+        .modal { @apply fixed inset-0 z-30; }
+        .panel { @apply absolute top-24 bottom-20 md:bottom-8 left-3 right-3 md:left-[9.5vw] md:right-[5.5vw] rounded-lg bg-card border border-line shadow-md; }
+        .close { @apply absolute top-4 left-5 z-10 cursor-pointer; }
+        .meta { @apply flex flex-wrap justify-between gap-x-6 gap-y-2 font-bold italic text-sm mt-2; }
+        .ico-link { @apply inline-flex items-center gap-2; }
+        a.ico-link:hover { @apply underline; }
+        .accent { @apply text-accent; }
+        .ok { @apply text-ok; }
+        .warn { @apply text-warn; }
     </style>
 </head>
-<body class="antialiased selection:bg-neutral-200">
+<body class="antialiased font-sans bg-bg text-fg">
 
-    <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme"
-        class="fixed top-4 right-4 z-50 w-9 h-9 inline-flex items-center justify-center rounded-full bg-white border border-neutral-200 text-neutral-600 hover:text-neutral-900 transition-colors">
-        <span class="material-symbols-rounded text-[20px]" id="theme-icon">&#xE51C;</span>
-    </button>
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+        <defs>
+            <path id="gh" fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            <path id="orcid" d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/>
+            <path id="scholar" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+            <path id="linkedin" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </defs>
+    </svg>
 
-    <div class="max-w-3xl mx-auto px-6 py-16 md:py-24 space-y-10">
+    <header class="fixed top-0 inset-x-0 z-40 bg-bg leading-none flex items-center justify-between gap-4 px-4 md:px-[5.5vw] h-20 md:h-24">
+        <div class="flex items-center gap-4 min-w-0">
+            <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme" class="cursor-pointer">
+                <span class="material-symbols-rounded text-[28px]" id="theme-icon">&#xE51C;</span>
+            </button>
+            <a href="mailto:niccofine@gmail.com" class="italic truncate py-1 hover:underline">niccofine@gmail.com</a>
+        </div>
+        <nav class="flex items-center gap-4 md:gap-12">
+            <a href="#home" data-nav="home" class="inline-flex items-center gap-2 py-1"><span class="material-symbols-rounded">home</span><span class="hidden md:inline">Home</span></a>
+            <a href="#about" data-nav="about" class="inline-flex items-center gap-2 py-1"><span class="material-symbols-rounded">contact_page</span><span class="hidden md:inline">About me</span></a>
+            <a href="#publications" data-nav="publications" class="inline-flex items-center gap-2 py-1"><span class="material-symbols-rounded">shelves</span><span class="hidden md:inline">Publications</span></a>
+            <a href="#projects" data-nav="projects" class="inline-flex items-center gap-2 py-1"><span class="material-symbols-rounded">folder_open</span><span class="hidden md:inline">MSc projects</span></a>
+        </nav>
+    </header>
 
-        <!-- HEADER SECTION -->
-        <header class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-6 pb-0">
-            <div class="space-y-3">
-                <h1 class="text-4xl font-bold tracking-tight">Niccolo' Fineschi</h1>
-                <p class="text-xl text-neutral-600 font-normal inline-flex items-center gap-2">
-                    <span class="material-symbols-rounded text-[22px]">biotech</span> 
-                    <span>Biomedical AI Researcher</span>
-                </p>
-                <div class="flex items-center gap-4 pt-2 text-xs text-neutral-500 font-medium">
-                    <a href="https://github.com/niccofine" target="_blank" class="hover:text-black transition-colors inline-flex items-center gap-1.5">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
-                        <span>GitHub</span>
-                    </a>
-                    <span class="text-neutral-300">•</span>
-                    <a href="https://orcid.org/0009-0006-9613-3159" target="_blank" class="hover:text-black transition-colors inline-flex items-center gap-1.5">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"></path></svg>
-                        <span>ORCID</span>
-                    </a>
-                    <span class="text-neutral-300">•</span>
-                    <a href="https://scholar.google.com/citations?hl=en&user=uQit8MEAAAAJ" target="_blank" class="hover:text-black transition-colors inline-flex items-center gap-1.5">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path></svg>
-                        <span>Scholar</span>
-                    </a>
-                    <span class="text-neutral-300">•</span>
-                    <a href="https://linkedin.com/in/niccofine" target="_blank" class="hover:text-black transition-colors inline-flex items-center gap-1.5">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
-                        <span>LinkedIn</span>
-                    </a>
-                    <span class="text-neutral-300">•</span>
-                    <a href="mailto:niccofine@gmail.com" class="hover:text-black transition-colors inline-flex items-center gap-1.5">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"></path></svg>
-                        <span>Email</span>
-                    </a>
-                    <span class="text-neutral-300">•</span>
-                    <a href="cv.pdf" target="_blank" class="hover:text-black transition-colors inline-flex items-center gap-1.5">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
-                        <span>Resume</span>
-                    </a>
+    <aside class="fixed z-40 bg-bg opacity-100 bottom-0 inset-x-0 flex justify-center gap-10 py-3 md:inset-x-auto md:left-[5.5vw] md:bottom-16 md:flex-col md:gap-9 md:p-0 md:bg-transparent">
+        <a href="https://github.com/niccofine" target="_blank" aria-label="GitHub" class="opacity-60 hover:opacity-100 hover:scale-110 transition duration-200"><svg class="size-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#gh"/></svg></a>
+        <a href="https://orcid.org/0009-0006-9613-3159" target="_blank" aria-label="ORCID" class="opacity-60 hover:opacity-100 hover:scale-110 transition duration-200"><svg class="size-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#orcid"/></svg></a>
+        <a href="https://scholar.google.com/citations?hl=en&user=uQit8MEAAAAJ" target="_blank" aria-label="Google Scholar" class="opacity-60 hover:opacity-100 hover:scale-110 transition duration-200"><svg class="size-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#scholar"/></svg></a>
+        <a href="https://linkedin.com/in/niccofine" target="_blank" aria-label="LinkedIn" class="opacity-60 hover:opacity-100 hover:scale-110 transition duration-200"><svg class="size-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#linkedin"/></svg></a>
+    </aside>
+
+    <main id="frame" class="fixed inset-x-0 top-20 md:top-24 bottom-14 md:bottom-0 overflow-y-auto flex flex-col [&>*]:shrink-0 px-4 md:pl-[12vw] md:pr-[5.5vw] pb-6 md:pb-16">
+
+        <!-- HOME -->
+        <article data-view="home" class="flex flex-col flex-1 pt-6 md:pt-16">
+            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-28">
+                <img src="https://avatars.githubusercontent.com/u/20282351?v=4" alt="Niccolo' Fineschi"
+                     class="shrink-0 size-48 md:size-64 rounded-full object-cover">
+                <div class="text-center md:text-left space-y-4">
+                    <h1 class="title">Niccolo' <span class="accent">Fineschi</span></h1>
+                    <p class="text-xl md:text-2xl font-bold">MSc, Biomedical AI Researcher</p>
+                    <p class="italic text-lg pt-6">Continuous-time forecasting &bull; Counterfactual modeling &bull; Probabilistic learning</p>
+                    <a href="cv.pdf" target="_blank" class="accent italic underline inline-block">Curriculum vitae</a>
                 </div>
             </div>
-            <div class="shrink-0">
-                <img src="https://avatars.githubusercontent.com/u/20282351?v=4" 
-                     alt="Niccolo' Fineschi" 
-                     class="w-35 h-35 rounded-full object-cover border border-neutral-200 shadow-sm">
-            </div>
-        </header>
+            <h2 class="font-bold mt-auto pt-14 mb-3">Research projects</h2>
+            <div class="carousel relative">
+                    <div class="track flex gap-6 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        <a href="#eyes" class="card"><img src="amd.png" alt="" class="h-36 w-full object-contain">
+                        <span class="card-title"><span class="material-symbols-rounded ">visibility</span><span>Through the eyes of a Vision-Language Model</span></span></a>
+                    </div>
+                    <button type="button" data-dir="-1" aria-label="Scroll left" class="arrow -left-3" data-off><span class="material-symbols-rounded ">chevron_left</span></button>
+                    <button type="button" data-dir="1" aria-label="Scroll right" class="arrow -right-3" data-off><span class="material-symbols-rounded ">chevron_right</span></button>
+                </div>
+        </article>
 
-        <!-- ABOUT SECTION -->
-        <section class="bg-neutral-50 border border-neutral-200 rounded-[5px] p-4 mb-8">
-            <h3 class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-3">About</h3>
-            <p class="text-sm leading-relaxed text-neutral-700 font-normal text-justify">
-                Bridging between <b>biomedical research</b> and <b>AI</b>, merging clinical insights with cutting-edge technology.<br>
-                I am particularly interested in the application of modern AI techniques to model <b>longitudinal biomedical data</b>, with a specific focus on <i>Neural Dynamical Systems</i>.
-            </p>
-        </section>
+        <!-- THROUGH THE EYES OF A VISION-LANGUAGE MODEL -->
+        <article data-view="eyes" class="pt-6 md:pt-10" hidden>
+            <h1 class="title">Through the eyes of a <span class="accent block">Vision-Language Model</span></h1>
+            <p class="text-xl md:text-2xl font-bold mt-4">Age-Related Macular Degeneration (AMD) analysis using fundus images</p>
+            <p class="italic mt-4">How can Vision-Language Models be used to understand and predict AMD current and future evolution?</p>
+            <a href="https://webthesis.biblio.polito.it/42113/" target="_blank" class="ico-link hover:underline mt-10"><span class="material-symbols-rounded ">book_2</span><span>Manuscript</span></a>
+            <h2 class="font-bold mt-14 mb-3">Publications</h2>
+            <div class="carousel relative">
+                    <div class="track flex gap-6 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        <button type="button" data-modal="pub-amd" class="card"><img src="amdlatent.png" alt="" class="h-36 w-full object-contain">
+                        <span class="card-title"><span class="material-symbols-rounded ">map_search</span><span>Exploring the Latent Structure of AMD</span></span></button>
+                        <button type="button" data-modal="pub-glance" class="card"><img src="glance.png" alt="" class="h-36 w-full object-contain">
+                        <span class="card-title"><span class="material-symbols-rounded ">show_chart</span><span>A GLANCE into the Future</span></span></button>
+                    </div>
+                    <button type="button" data-dir="-1" aria-label="Scroll left" class="arrow -left-3" data-off><span class="material-symbols-rounded ">chevron_left</span></button>
+                    <button type="button" data-dir="1" aria-label="Scroll right" class="arrow -right-3" data-off><span class="material-symbols-rounded ">chevron_right</span></button>
+                </div>
+        </article>
 
-        <!-- TOC SECTION -->
-         <nav class="bg-neutral-50 border border-neutral-200 rounded-[5px] p-4 mb-8">
-            <h3 class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-3">Sections</h3>
-            <ul class="flex flex-wrap items-center justify-between w-full gap-y-3 text-sm font-medium text-neutral-700">
-            <li>
-                <a href="#research" class="hover:bg-neutral-100 hover:text-neutral-900 inline-flex items-center gap-1.5 px-2 py-1 -mx-2 -my-1 rounded-[5px] transition-colors">
-                <span class="w-[18px] h-[18px] inline-flex items-center justify-center shrink-0 text-neutral-600">
-                    <span class="material-symbols-rounded text-[18px] leading-none">biotech</span>
-                </span>
-                <span>Research</span>
-                </a>
-            </li>
-            <li>
-                <a href="#projects" class="hover:bg-neutral-100 hover:text-neutral-900 inline-flex items-center gap-1.5 px-2 py-1 -mx-2 -my-1 rounded-[5px] transition-colors">
-                <span class="w-[18px] h-[18px] inline-flex items-center justify-center shrink-0 text-neutral-600">
-                    <span class="material-symbols-rounded text-[18px] leading-none">folder_code</span>
-                </span>
-                <span>Projects</span>
-                </a>
-            </li>
-            <li>
-                <a href="#curriculum" class="hover:bg-neutral-100 hover:text-neutral-900 inline-flex items-center gap-1.5 px-2 py-1 -mx-2 -my-1 rounded-[5px] transition-colors">
-                <span class="w-[18px] h-[18px] inline-flex items-center justify-center shrink-0 text-neutral-600">
-                    <span class="material-symbols-rounded text-[18px] leading-none">school</span>
-                </span>
-                <span>Education</span>
-                </a>
-            </li>
-            <li>
-                <a href="#expertise" class="hover:bg-neutral-100 hover:text-neutral-900 inline-flex items-center gap-1.5 px-2 py-1 -mx-2 -my-1 rounded-[5px] transition-colors">
-                <span class="w-[18px] h-[18px] inline-flex items-center justify-center shrink-0 text-neutral-600">
-                    <span class="material-symbols-rounded text-[18px] leading-none">handyman</span>
-                </span>
-                <span>Expertise</span>
-                </a>
-            </li>
-            </ul>
-        </nav>
-
-        <article id="research" class="space-y-6" hidden>
-        
-        <!-- RESEARCH SECTION -->
-        <section class="space-y-4">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">search_insights</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Experience</h2>
-            </div>
-            <div class="space-y-6">
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div class="p-5 space-y-1">
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
-                            <div>
-                                <h3 class="font-bold text-neutral-900">Guest Researcher</h3>
-                                <p class="text-neutral-500 hover:text-neutral-700 inline-flex items-center gap-1.5 transition-colors text-sm"><a href="https://www.osaka-u.ac.jp/en/">The University of Osaka (Osaka, Japan)</a></p><br>
-                                <p class="text-neutral-500 hover:text-neutral-700 inline-flex items-center gap-1.5 transition-colors text-sm"><a href="https://is.d3c.osaka-u.ac.jp/en/">Intelligence and Sensing Laboratory (ISLab)</a></p><br>
-                                <p class="text-neutral-500 hover:text-neutral-700 inline-flex items-center gap-1.5 transition-colors text-sm"><a href="https://prime.osaka-u.ac.jp/">WPI Premium Research Institute for Human Metaverse Medicine (WPI-PRIMe)</a></p>
-                            </div>
-                            <span class="text-xs font-mono text-neutral-400 shrink-0">Feb 2026 &mdash; Aug 2026</span>
+        <!-- ABOUT ME -->
+        <article data-view="about" class="pt-6 md:pt-10" hidden>
+            <h1 class="title">About <span class="accent block">me</span></h1>
+            <p class="text-xl md:text-2xl font-bold mt-4">More information about me</p>
+            <p class="italic mt-4 mb-16">Research, education and experience</p>
+            <section class="mt-14 first:mt-0">
+                <h2 class="flex items-center gap-4 text-2xl font-bold mb-3"><span class="material-symbols-rounded text-[32px]">biotech</span><span>Research experience</span></h2>
+                <div class="flex flex-col gap-4">
+                    <div class="entry flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <div>
+                            <h3 class="text-xl font-bold">Guest researcher</h3>
+                            <p class="italic"><a href="https://www.osaka-u.ac.jp/en/" target="_blank" class="hover:underline">The University of Osaka (Osaka, Japan)</a></p>
+                            <p class="italic"><a href="https://is.d3c.osaka-u.ac.jp/en/" target="_blank" class="hover:underline">Intelligence and Sensing Laboratory (ISLab)</a></p>
+                            <p class="italic"><a href="https://prime.osaka-u.ac.jp/" target="_blank" class="hover:underline">WPI Premium Research Institute for Human Metaverse Medicine (WPI-PRIMe)</a></p>
                         </div>
-                        <div class="bg-neutral-100 p-2 rounded">
-                            <p class="text-sm text-neutral-500 italic text-justify">Visiting research on Vision-Language Models and Neural Dynamical Systems applied to ophthalmology.</p>
-                        </div>
+                        <span class="shrink-0">Feb 2026 &mdash; Aug 2026</span>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <hr class="border-neutral-200">
+            </section><section class="mt-14 first:mt-0">
+                <h2 class="flex items-center gap-4 text-2xl font-bold mb-3"><span class="material-symbols-rounded text-[32px]">school</span><span>Education</span></h2>
+                <div class="flex flex-col gap-4">
+                    <div class="entry flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <div>
+                            <h3 class="text-xl font-bold">MSc in Biomedical Engineering</h3>
+                            <p class="italic"><a href="https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_a_acc=2024&p_sdu=32&p_cds=28" target="_blank" class="hover:underline">eHealth (Artificial intelligence and data science in healthcare) specialization</a></p>
+                            <p class="italic">Politecnico di Torino (Turin, Italy)</p>
+                        </div>
+                        <span class="shrink-0">Mar 2024 &mdash; Sep 2026</span>
+                    </div><div class="entry flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <div>
+                            <h3 class="text-xl font-bold">BSc in Biomedical Engineering</h3>
+                            <p class="italic"><a href="https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_a_acc=2020&p_sdu=32&p_cds=12" target="_blank" class="hover:underline">Generic specialization track</a></p>
+                            <p class="italic">Politecnico di Torino (Turin, Italy)</p>
+                        </div>
+                        <span class="shrink-0">Sep 2019 &mdash; Mar 2024</span>
+                    </div>
+                </div>
+            </section><section class="mt-14 first:mt-0">
+                <h2 class="flex items-center gap-4 text-2xl font-bold mb-3"><span class="material-symbols-rounded text-[32px]">history_edu</span><span>Academic service</span></h2>
+                <div class="flex flex-col gap-4">
+                    <div class="entry flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <div>
+                            <h3 class="text-xl font-bold">Program Committee Member</h3>
+                            <p class="italic"><a href="https://mmm2027.net/" target="_blank" class="hover:underline">MultiMedia Modeling 2027 conference (Siem Reap, Cambodia)</a></p>
+                            <p class="italic"><a href="https://mmm2027.net/call_for_special_sessions.html#5-multimodal-computer-vision-in-medicine-bridging-data-modalities-for-clinical-impact" target="_blank" class="hover:underline">Special Session: Multimodal Computer Vision in Medicine: Bridging Data Modalities for Clinical Impact</a></p>
+                        </div>
+                        <span class="shrink-0">2026</span>
+                    </div>
+                </div>
+            </section><section class="mt-14 first:mt-0">
+                <h2 class="flex items-center gap-4 text-2xl font-bold mb-3"><span class="material-symbols-rounded text-[32px]">business_center</span><span>Other experience</span></h2>
+                <div class="flex flex-col gap-4">
+                    <div class="entry flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <div>
+                            <h3 class="text-xl font-bold">Intern</h3>
+                            <p class="italic"><a href="https://www.gradenigo.it/" target="_blank" class="hover:underline">Gradenigo Hospital (Turin, Italy)</a></p>
+                            <p class="italic">Quality Control Department</p>
+                        </div>
+                        <span class="shrink-0">Oct 2022 &mdash; Dec 2022</span>
+                    </div>
+                </div>
+            </section>
+        </article>
 
         <!-- PUBLICATIONS -->
-        <section class="space-y-6">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">article</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Publications</h2>
-            </div>
-            <div class="grid grid-cols-1 gap-6">
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div class="p-5 space-y-2">
-                        <p class="text-xs text-neutral-500"><a href="https://bhi.embs.org/2026/" target="_blank" class="text-neutral-500 hover:underline">IEEE-EMBS International Conference on Biomedical and Health Informatics (BHI 2026) - Hong Kong</a></p>
-                        <h3 class="font-bold text-neutral-900">Exploring the Latent Structure of AMD Severity Using Retinal Foundation Models</h3>
-                        <p class="text-sm text-neutral-600"><span class="font-bold text-neutral-900">Fineschi N.</span>, Panic J., Watanabe A., Hayashi H., Nishimura K., Maeno Y., Rosati S., Balestra G., Nishida K., Nagahara H.</p>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="text-xs font-medium pt-1 flex items-center gap-3 italic">
-                            <a href="https://arxiv.org/abs/2610.14138" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <span class="material-symbols-rounded text-[18px] leading-none">two_pager</span>
-                                <span>arXiv</span>
-                            </a>
-                            <a href="https://github.com/niccofine/AMD-Latent" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-                                </svg>
-                                <span>GitHub repository</span>
-                            </a>
+        <article data-view="publications" class="pt-6 md:pt-10" hidden>
+            <h1 class="title">Personal <span class="accent block">Publications</span></h1>
+            <p class="text-xl md:text-2xl font-bold mt-4">Scientific publications</p>
+            <p class="italic mt-4 mb-16">Pre-print, conferences, journals</p>
+            <section>
+                <div class="flex flex-col gap-8">
+                    <div class="entry flex flex-col sm:flex-row sm:justify-between gap-3">
+                        <div>
+                            <p class="italic text-sm"><a href="https://bhi.embs.org/2026/" target="_blank" class="hover:underline">IEEE-EMBS International Conference on Biomedical and Health Informatics (BHI 2026) - Hong Kong</a></p>
+                            <h3 class="text-xl font-bold">Exploring the Latent Structure of AMD Severity Using Retinal Foundation Models</h3>
+                            <p class="italic"><b>Fineschi N.</b>, Panic J., Watanabe A., Hayashi H., Nishimura K., Maeno Y., Rosati S., Balestra G., Nishida K., Nagahara H.</p>
                         </div>
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">Accepted</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Conference paper</span>
+                        <div class="shrink-0 flex sm:flex-col gap-4 sm:gap-1 font-bold italic text-sm">
+                            <span class="ok ico-link"><span class="material-symbols-rounded ">verified</span>Accepted</span>
+                            <a href="https://arxiv.org/abs/2610.14138" target="_blank" class="ico-link"><span class="material-symbols-rounded ">two_pager</span>Pre-print</a>
+                        </div>
+                    </div>
+                    <div class="entry flex flex-col sm:flex-row sm:justify-between gap-3">
+                        <div>
+                            <p class="italic text-sm">IEEE International Symposium on Biomedical Imaging (ISBI 2027) - Lausanne</p>
+                            <h3 class="text-xl font-bold">A GLANCE into the Future: Grade-Guided Longitudinal AMD Networks for Continuous-Time Evolution of AMD Progression from Fundus Images</h3>
+                            <p class="italic">Panic J., <b>Fineschi N.</b>, Maeno Y., Hayashi H., Nishimura K., Watanabe A., Rosati S., Balestra G., Nishida K., Nagahara H.</p>
+                        </div>
+                        <div class="shrink-0 font-bold italic text-sm">
+                            <span class="warn ico-link"><span class="material-symbols-rounded ">find_in_page</span>Under review</span>
                         </div>
                     </div>
                 </div>
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div class="p-5 space-y-2">
-                        <p class="text-xs text-neutral-500">IEEE International Symposium on Biomedical Imaging (ISBI 2027) - Lausanne</p>
-                        <h3 class="font-bold text-neutral-900">A GLANCE into the Future: Grade-Guided Longitudinal AMD Networks for Continuous-Time Evolution of AMD Progression from Fundus Images</h3>
-                        <p class="text-sm text-neutral-600">Panic J., <span class="font-bold text-neutral-900">Fineschi N.</span>, Maeno Y., Hayashi H., Nishimura K., Watanabe A., Rosati S., Balestra G., Nishida K., Nagahara H.</p>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="text-xs font-medium pt-1 flex items-center gap-3 italic">
-                            <a href="https://github.com/niccofine/GLANCE" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-                                </svg>
-                                <span>GitHub repository</span>
-                            </a>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded">Under review</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Conference paper</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <hr class="border-neutral-200">
-
-        <!-- ACADEMIC SECTION -->
-        <section class="space-y-4">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">history_edu</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Academic service</h2>
-            </div>
-            <div class="space-y-6">
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div class="p-5 space-y-1">
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
-                            <div>
-                                <h3 class="font-bold text-neutral-900">Program Committee Member</h3>
-                                <p class="text-neutral-500 hover:text-neutral-700 inline-flex items-center gap-1.5 transition-colors text-sm"><a href="https://mmm2027.net/">MultiMedia Modeling 2027 conference (Siem Reap, Cambodia)</a></p>
-                                <p class="text-neutral-500 italic hover:text-neutral-700 inline-flex items-center gap-1.5 transition-colors text-sm"><a href="https://mmm2027.net/call_for_special_sessions.html#5-multimodal-computer-vision-in-medicine-bridging-data-modalities-for-clinical-impact">Special Session: Multimodal Computer Vision in Medicine: Bridging Data Modalities for Clinical Impact</a></p>
-                            </div>
-                            <span class="text-xs font-mono text-neutral-400 shrink-0">2026</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <hr class="border-neutral-200">
-
-        <!-- MASTER THESIS -->
-        <section class="space-y-6">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">book_5</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Master Thesis</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <img src="eyesvlm_light.png" 
-                            alt="Project Visual" class="theme-light-only w-full h-100 object-contain border-b border-neutral-100">
-                        <img src="eyesvlm_dark.png" 
-                            alt="Project Visual" class="theme-dark-only w-full h-100 object-contain border-b border-neutral-100">
-                        <div class="p-5 space-y-2">
-                            <h3 class="font-bold text-neutral-900 text-center text-lg">
-                                Through the eyes of a Vision-Language Model
-                            </h3>
-                            <p class="text-sm text-neutral-600 text-center mt-1">
-                                Age-related Macular Degeneration analysis using fundus images
-                            </p>
-                            <hr class="my-4 border-neutral-200">
-                            <p class="text-sm text-neutral-600 leading-relaxed text-justify">
-                                Probing visual latent spaces of multiple <b>Vision-Language Models</b> applied on retinal fundus images for <i>Age-related Macular Degeneration</i>.
-                                Statistical connection between AMD phenotypes and latent dimensions allows the implementation of three interconnected tasks:
-                                <ul class="list-disc list-inside space-y-1 text-sm text-neutral-600 leading-relaxed text-justify">
-                                    <li><span class="font-bold text-[#ff751f]">Classification</span> of <b>current</b> disease status through multiple downstream tasks, coupled with <u>SHAP</u> explainability;</li>
-                                    <li><span class="font-bold text-[#cb6ce6]">Prediction</span> of discrete <b>future</b> progression through multiple downstream tasks, coupled with <u>SHAP</u> explainability;</li>
-                                    <li><span class="font-bold text-[#ff5757]">Forecasting</span> of <b>longitudinal</b> trajectories from <i>irregularly sampled</i> data through multiple <u>Neural Dynamical Systems</u>, coupled with uncertainty quantification and explainability maps.</li>
-                                </ul>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="text-xs font-medium pt-1 flex items-center gap-3 italic">
-                            <a href="https://webthesis.biblio.polito.it/42113/" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <span class="material-symbols-rounded text-[18px] leading-none">book_2</span>
-                                <span>Manuscript (currently embargoed)</span>
-                            </a>
-                            <a href="https://github.com/niccofine/AMD-Forecasting" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-                                </svg>
-                                <span>GitHub repository (coming soon)</span>
-                            </a>
-                            <a href="https://arxiv.org/abs/2610.14138" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <span class="material-symbols-rounded text-[18px] leading-none">two_pager</span>
-                                <span>arXiv (latent analysis)</span>
-                            </a>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Python</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">PyTorch</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Vision-Language Models</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Neural Dynamical Systems</span>
-                        </div>
-                    </div>
-                </div>
-        </section>
-
-        <hr class="border-neutral-200">
-
-        <!-- INTERESTS SECTION -->
-        <section class="space-y-4">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">bookmark_heart</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Interests</h2>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">                
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Topics</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>Longitudinal modeling</li>
-                        <li>Representation learning</li>
-                        <li>Explainable AI</li>
-                        <li>Deep learning</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Modalities</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>Medical imaging</li>
-                        <li>Clinical data</li>
-                        <li>Biomedical signal processing</li>
-                        <li>Genomics</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Methodologies</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>Neural Dynamical Systems</li>
-                        <li>Neural Ordinary Differential Equations</li>
-                        <li>Vision-Language Models</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
+            </section>
         </article>
-        <article id="curriculum" class="space-y-6" hidden>
 
-        <!-- EDUCATION SECTION -->
-        <section class="space-y-4">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">school</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Education</h2>
-            </div>
-            <div class="space-y-6">
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div class="p-5 space-y-1">
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
-                            <div>
-                                <h3 class="font-medium text-neutral-900"><b>MSc</b> in <b>Biomedical Engineering</b></h3>
-                                <p class="text-neutral-500 hover:text-neutral-700 inline-flex transition-colors text-sm"><a href="https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_a_acc=2024&p_sdu=32&p_cds=28" target="_blank"><i>eHealth</i> (Artificial intelligence and data science in healthcare) specialization</a></p>
-                                <p class="text-sm text-neutral-500">Politecnico di Torino (Turin, Italy)</p>
-                            </div>
-                            <span class="text-xs font-mono text-neutral-400 shrink-0">Mar 2024 &mdash; Sep 2026</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div class="p-5 space-y-1">
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
-                            <div>
-                                <h3 class="font-medium text-neutral-900"><b>BSc</b> in <b>Biomedical Engineering</b></h3>
-                                <p class="text-neutral-500 hover:text-neutral-700 inline-flex transition-colors text-sm"><a href="https://didattica.polito.it/pls/portal30/sviluppo.offerta_formativa_2019.vis?p_a_acc=2020&p_sdu=32&p_cds=12" target="_blank"><i>Generic specialization</i> track</a></p>
-                                <p class="text-sm text-neutral-500">Politecnico di Torino (Turin, Italy)</p>
-                            </div>
-                            <span class="text-xs font-mono text-neutral-400 shrink-0">Sep 2019 &mdash; Mar 2024</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <!-- MSc PROJECTS -->
+        <article data-view="projects" class="pt-6 md:pt-10" hidden>
+            <h1 class="title">Academic <span class="accent block">Projects</span></h1>
+            <p class="text-xl md:text-2xl font-bold mt-4">Selected MSc academic projects</p>
+            <p class="italic mt-4">How can AI techniques be used in the biomedical AI field?</p>
 
-        <hr class="border-neutral-200">
-
-        <!-- EXPERIENCE SECTION -->
-        <section class="space-y-4">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">business_center</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Other experience</h2>
-            </div>
-            <div class="space-y-6">
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div class="p-5 space-y-1">
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
-                            <div>
-                                <h3 class="font-bold text-neutral-900">Intern</h3>
-                                <p class="text-neutral-500 hover:text-neutral-700 inline-flex transition-colors text-sm"><a href="https://www.gradenigo.it/" target="_blank">Gradenigo Hospital (Turin, Italy)</a></p>
-                                <p class="text-sm text-neutral-500">Quality Control Department</p>
-                            </div>
-                            <span class="text-xs font-mono text-neutral-400 shrink-0">Oct 2022 &mdash; Dec 2022</span>
-                        </div>
-                        <div class="bg-neutral-100 p-2 rounded">
-                            <p class="text-sm text-neutral-500 italic text-justify">Data acquisition and analysis for clinical infrastructure <em>Joint Commission International</em> accrediting.</p>
-                        </div>
+            <h2 class="font-bold mt-14 mb-3">Imaging</h2>
+            <div class="carousel relative">
+                    <div class="track flex gap-6 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        <button type="button" data-modal="p-rectal" class="card"><img src="CADs.jpg" alt="" class="h-36 w-full object-cover">
+                        <span class="card-title"><span class="material-symbols-rounded ">radiology</span><span>Rectal cancer CAD systems</span></span></button>
+                        <button type="button" data-modal="p-cells" class="card"><img src="cells.jpg" alt="" class="h-36 w-full object-cover">
+                        <span class="card-title"><span class="material-symbols-rounded ">microbiology</span><span>Cardiosphere cell segmentation</span></span></button>
+                        <button type="button" data-modal="p-spine" class="card"><img src="backbone.png" alt="" class="h-36 w-full object-contain">
+                        <span class="card-title"><span class="material-symbols-rounded ">orthopedics</span><span>Spine segmentation</span></span></button>
                     </div>
-                </div>
-            </div>
-        </section>
-        
-        </article>
-        <article id="projects" class="space-y-6" hidden>
-
-        <!-- DEEP LEARNING PROJECTS -->
-        <section class="space-y-6">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">network_intelligence</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Deep Learning Projects</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <img src="cells.jpg" 
-                            alt="Project Visual" class="w-full h-40 object-cover border-b border-neutral-100">
-                        <div class="p-5 space-y-2">
-                            <details class="group cursor-pointer">
-                                <summary class="font-medium text-neutral-900 text-justify list-none flex items-start gap-2">
-                                <span class="transition-transform group-open:rotate-90 text-neutral-400 shrink-0 mt-0.5">&#9656;</span>
-                                <span>Cardiosphere <b>cell segmentation</b> from <i>microscopy images</i></span>
-                                </summary>
-                                <div class="mt-2 pl-5 text-sm text-neutral-600 leading-relaxed text-justify">
-                                Implementation of a full image processing pipeline (pre-processing, deep learning segmentation, post-processing) on fluorescence microscopy images using <a href="https://github.com/open-mmlab/mmsegmentation" target="_blank" class="text-blue-500 hover:underline">MMSegmentation</a> and <a href="https://github.com/facebookresearch/detectron2" target="_blank" class="text-blue-500 hover:underline">Detectron2</a> models.
-                                </div>
-                            </details>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="text-xs font-medium pt-1 flex items-center gap-3 italic">
-                            <a href="https://drive.google.com/file/d/1Cd1WitPGMtQ5XtI3bOM5Fg7MWlGrn0wS/view" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <span class="material-symbols-rounded text-[18px] leading-none">two_pager</span>
-                                <span>Report (Italian)</span>
-                            </a>
-                            <a href="https://github.com/niccofine/Fluorescence-Microscopy" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-                                </svg>
-                                <span>GitHub repository</span>
-                            </a>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Python</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">MMEngine</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Group project</span>
-                        </div>
-                    </div>
+                    <button type="button" data-dir="-1" aria-label="Scroll left" class="arrow -left-3" data-off><span class="material-symbols-rounded ">chevron_left</span></button>
+                    <button type="button" data-dir="1" aria-label="Scroll right" class="arrow -right-3" data-off><span class="material-symbols-rounded ">chevron_right</span></button>
                 </div>
 
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <img src="backbone.png" 
-                            alt="Project Visual" class="w-full h-40 object-cover border-b border-neutral-100">
-                        <div class="p-5 space-y-2">
-                            <details class="group cursor-pointer">
-                                <summary class="font-medium text-neutral-900 text-justify list-none flex items-start gap-2">
-                                    <span class="transition-transform group-open:rotate-90 text-neutral-400 shrink-0 mt-0.5">&#9656;</span>
-                                    <span><b>Backbone segmentation</b> from <i>CT-scan images</i></span>
-                                </summary>
-                                <div class="mt-2 pl-5 text-sm text-neutral-600 leading-relaxed text-justify">
-                                    Implementation of a full image processing pipeline (pre-processing, deep learning segmentation, post-processing) on back CT-scan images using <a href="https://github.com/open-mmlab/mmsegmentation" target="_blank" class="text-blue-500 hover:underline">MMSegmentation</a> models
-                                </div>
-                            </details>
-                        </div>
+            <h2 class="font-bold mt-14 mb-3">Physiological signals</h2>
+            <div class="carousel relative">
+                    <div class="track flex gap-6 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        <button type="button" data-modal="p-gait" class="card"><img src="gait.png" alt="" class="h-36 w-full object-contain">
+                        <span class="card-title"><span class="material-symbols-rounded ">directions_run</span><span>Gait status prediction</span></span></button>
                     </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Python</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">MMEngine</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Group project</span>
-                        </div>
+                    <button type="button" data-dir="-1" aria-label="Scroll left" class="arrow -left-3" data-off><span class="material-symbols-rounded ">chevron_left</span></button>
+                    <button type="button" data-dir="1" aria-label="Scroll right" class="arrow -right-3" data-off><span class="material-symbols-rounded ">chevron_right</span></button>
+                </div>
+
+            <h2 class="font-bold mt-14 mb-3">Clinical data</h2>
+            <div class="carousel relative">
+                    <div class="track flex gap-6 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        <button type="button" data-modal="p-fuzzy" class="card"><img src="fuzzy.png" alt="" class="h-36 w-full object-contain">
+                        <span class="card-title"><span class="material-symbols-rounded ">pulmonology</span><span>Prediction of ventilation weaning</span></span></button>
                     </div>
+                    <button type="button" data-dir="-1" aria-label="Scroll left" class="arrow -left-3" data-off><span class="material-symbols-rounded ">chevron_left</span></button>
+                    <button type="button" data-dir="1" aria-label="Scroll right" class="arrow -right-3" data-off><span class="material-symbols-rounded ">chevron_right</span></button>
                 </div>
-            </div>
-        </section>
 
-        <hr class="border-neutral-200">
-
-        <!-- MACHINE LEARNING PROJECTS -->
-        <section class="space-y-6">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">network_intel_node</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Machine Learning Projects</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <img src="lies.jpg" 
-                            alt="Project Visual" class="w-full h-40 object-cover border-b border-neutral-100">
-                        <div class="p-5 space-y-2">
-                            <details class="group cursor-pointer">
-                                <summary class="font-medium text-neutral-900 text-justify list-none flex items-start gap-2">
-                                    <span class="transition-transform group-open:rotate-90 text-neutral-400 shrink-0 mt-0.5">&#9656;</span>
-                                    <span>Low-stakes <b>lie detection</b> from <i>face video acquisitions</i></span>
-                                </summary>
-                                <div class="mt-2 pl-5 text-sm text-neutral-600 leading-relaxed text-justify">
-                                Development of a lie detection app based on novel face video acquisitions during visual scene description, comprising: an acquisition UI, a complete video processing pipeline based on <a href="https://developers.google.com/mediapipe" target="_blank", class="text-blue-500 hover:underline">MediaPipe</a> (feature extraction, selection, ensemble machine learning classifiers) and explainability visualization using an <a href="https://developer.apple.com/augmented-reality/arkit/" target="_blank" class="text-blue-500 hover:underline">ARKit Blendshapes</a> model.
-                                </div>
-                            </details>
-                        </div>
+            <h2 class="font-bold mt-14 mb-3">Design</h2>
+            <div class="carousel relative">
+                    <div class="track flex gap-6 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        <button type="button" data-modal="p-heart" class="card"><img src="telemonitoring.png" alt="" class="h-36 w-full object-contain">
+                        <span class="card-title"><span class="material-symbols-rounded ">cardiology</span><span>Heart failure telemonitoring</span></span></button>
+                        <button type="button" data-modal="p-depr" class="card"><img src="depression.png" alt="" class="h-36 w-full object-contain">
+                        <span class="card-title"><span class="material-symbols-rounded ">psychology</span><span>Depression detection system</span></span></button>
                     </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="text-xs font-medium pt-1 flex items-center gap-3 italic">
-                            <a href="https://drive.google.com/file/d/1ls7Gdy3JodesxE1RoTzLYkO6Cl_YW34W/view?usp=sharing" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <span class="material-symbols-rounded text-[18px] leading-none">two_pager</span>
-                                <span>Report</span>
-                            </a>
-                            <a href="https://github.com/niccofine/Lie-Detection" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-                                </svg>
-                                <span>GitHub repository</span>
-                            </a>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Python</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">MediaPipe</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Unity</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Group project</span>
-                        </div>
-                    </div>
+                    <button type="button" data-dir="-1" aria-label="Scroll left" class="arrow -left-3" data-off><span class="material-symbols-rounded ">chevron_left</span></button>
+                    <button type="button" data-dir="1" aria-label="Scroll right" class="arrow -right-3" data-off><span class="material-symbols-rounded ">chevron_right</span></button>
                 </div>
-
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <img src="CADs.jpg" 
-                            alt="Project Visual" class="w-full h-40 object-cover border-b border-neutral-100">
-                        <div class="p-5 space-y-2">
-                            <details class="group cursor-pointer">
-                                <summary class="font-medium text-neutral-900 text-justify list-none flex items-start gap-2">
-                                    <span class="transition-transform group-open:rotate-90 text-neutral-400 shrink-0 mt-0.5">&#9656;</span>
-                                    <span><b>Rectal cancer CAD</b> systems from <i>T2 MRI/ADC images</i></span>
-                                </summary>
-                                <div class="mt-2 pl-5 text-sm text-neutral-600 leading-relaxed text-justify">
-                                Development of two CAD systems for segmentation and treatment response prediction implementing <u>Radiomics-based</u> feature extraction, feature selection methods and various machine learning classifiers on T2-weighted MRI images and ADC maps.
-                                </div>
-                            </details>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">MATLAB</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Group project</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <img src="gait.png" 
-                            alt="Project Visual" class="w-full h-40 object-cover border-b border-neutral-100">
-                        <div class="p-5 space-y-2">
-                            <details class="group cursor-pointer">
-                                <summary class="font-medium text-neutral-900 text-justify list-none flex items-start gap-2">
-                                    <span class="transition-transform group-open:rotate-90 text-neutral-400 shrink-0 mt-0.5">&#9656;</span>
-                                    <span><b>Gait status prediction</b> from lower limbs <i>EMG signals</i></span>
-                                </summary>
-                                <div class="mt-2 pl-5 text-sm text-neutral-600 leading-relaxed text-justify">
-                                Development of a classifier for walk/run prediction using muscle synergies extracted from EMG signals, supported by <u>MANOVA</u> and <u>PCA</u> analysis and validated on an external independent dataset.
-                                </div>
-                            </details>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="text-xs font-medium pt-1 flex items-center gap-3 italic">
-                            <a href="https://drive.google.com/file/d/1umyPUnR5D9xPUcjqCPrT3J78POkCGkZw/view?usp=sharing" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <span class="material-symbols-rounded text-[18px] leading-none">two_pager</span>
-                                <span>Report</span>
-                            </a>
-                            <a href="https://github.com/niccofine/Locomotion-Type" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-                                </svg>
-                                <span>GitHub repository</span>
-                            </a>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">MATLAB</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Group project</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <img src="fuzzy.png" 
-                            alt="Project Visual" class="w-full h-40 object-cover border-b border-neutral-100">
-                        <div class="p-5 space-y-2">
-                            <details class="group cursor-pointer">
-                                <summary class="font-medium text-neutral-900 text-justify list-none flex items-start gap-2">
-                                    <span class="transition-transform group-open:rotate-90 text-neutral-400 shrink-0 mt-0.5">&#9656;</span>
-                                    <span><b>Ventilation weaning prediction</b> using <i>clinical data</i></span>
-                                </summary>
-                                <div class="mt-2 pl-5 text-sm text-neutral-600 leading-relaxed text-justify">
-                                    Application of data imputation, feature selection methods, machine learning classifiers and <u>fuzzy logic</u> to develop various classifiers for success prediction of mechanical ventilation weaning.
-                                </div>
-                            </details>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">MATLAB</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Fuzzy Logic</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Group project</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        
-                        <div class="p-5 space-y-2">
-                            <details class="group cursor-pointer">
-                                <summary class="font-medium text-neutral-900 text-justify list-none flex items-start gap-2">
-                                    <span class="transition-transform group-open:rotate-90 text-neutral-400 shrink-0 mt-0.5">&#9656;</span>
-                                    <span><b>Target-reaching exergaming</b> for muscle rehabilitation from <i>video acquisitions</i></span>
-                                </summary>
-                                <div class="mt-2 pl-5 text-sm text-neutral-600 leading-relaxed text-justify">
-                                    Development of a domestic exergaming based on webcam acquisitions and body's center of mass estimation using <a href="https://github.com/CMU-Perceptual-Computing-Lab/openpose" target="_blank" class="text-blue-500 hover:underline">OpenPose</a>.
-                                </div>
-                            </details>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">MATLAB</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">OpenPose</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <hr class="border-neutral-200">
-
-        <!-- MISCELLANEOUS PROJECTS -->
-        <section class="space-y-6">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">shuffle</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Miscellaneous Projects</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <img src="depression.png" 
-                            alt="Project Visual" class="w-full h-40 object-cover border-b border-neutral-100">
-                        <div class="p-5 space-y-2">
-                            <details class="group cursor-pointer">
-                                <summary class="font-medium text-neutral-900 text-justify list-none flex items-start gap-2">
-                                    <span class="transition-transform group-open:rotate-90 text-neutral-400 shrink-0 mt-0.5">&#9656;</span>
-                                    <span><b>Depression detection system</b> using <i>video, speech</i> and <i>heart data</i></span>
-                                </summary>
-                                <div class="mt-2 pl-5 text-sm text-neutral-600 leading-relaxed text-justify">
-                                    Design of a hybrid deep / machine learning multimodal system for depression assessment through affective computing using video speech acquisitions and heart data.
-                                </div>
-                            </details>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="text-xs font-medium pt-1 flex items-center gap-3 italic">
-                            <a href="https://drive.google.com/file/d/1KinLwCMii255C_tEJHyf5u8FaEo90LgQ/view?usp=sharing" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <span class="material-symbols-rounded text-[18px] leading-none">two_pager</span>
-                                <span>Report</span>
-                            </a>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Group project</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <img src="telemonitoring.png" 
-                            alt="Project Visual" class="w-full h-40 object-cover border-b border-neutral-100">
-                        <div class="p-5 space-y-2">
-                            <details class="group cursor-pointer">
-                                <summary class="font-medium text-neutral-900 text-justify list-none flex items-start gap-2">
-                                    <span class="transition-transform group-open:rotate-90 text-neutral-400 shrink-0 mt-0.5">&#9656;</span>
-                                    <span><b>Software design</b> for heart-failure telemonitoring platform</span>
-                                </summary>
-                                <div class="mt-2 pl-5 text-sm text-neutral-600 leading-relaxed text-justify">
-                                    <u>UML</u> process design and user interface modeling for a heart failure treatment telemonitoring platform.
-                                </div>
-                            </details>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="text-xs font-medium pt-1 flex items-center gap-3 italic">
-                            <a href="https://app.moqups.com/voigMKIGWRsIYGyN91ITTcwquHtaKvwR/view/page/a461a87d8" target="_blank" class="text-neutral-700 hover:text-neutral-900 inline-flex items-center gap-1.5 transition-colors text-sm">
-                                <span class="material-symbols-rounded text-[18px] leading-none">devices</span>
-                                <span>Interface mockup (Italian)</span>
-                            </a>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">UML</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Group project</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
-                    <div>
-                        <img src="baby.png" 
-                            alt="Project Visual" class="w-full h-40 object-cover border-b border-neutral-100">
-                        <div class="p-5 space-y-2">
-                            <details class="group cursor-pointer">
-                                <summary class="font-medium text-neutral-900 text-justify list-none flex items-start gap-2">
-                                    <span class="transition-transform group-open:rotate-90 text-neutral-400 shrink-0 mt-0.5">&#9656;</span>
-                                    <span>Baby growth <b>telemonitor platform</b> from <i>body measurements</i></span>
-                                </summary>
-                                <div class="mt-2 pl-5 text-sm text-neutral-600 leading-relaxed text-justify">
-                                    Front and back-end development of a telemonitoring website for inputting and trend visualization of infants' body measurements.
-                                </div>
-                            </details>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5 pt-2 space-y-3">
-                        <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-neutral-500">
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">JavaScript</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">HTML</span>
-                            <span class="bg-neutral-100 px-2 py-0.5 rounded">Group project</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        </article>
-        <article id="expertise" class="space-y-6" hidden>
-
-        <!-- SKILLS SECTION -->
-        <section class="space-y-4">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">build</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Research skills</h2>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
-                
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Data Science</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>Statistical Analysis</li>
-                        <li>Multimodality</li>
-                        <li>Classification</li>
-                        <li>Segmentation</li>
-                        <li>Forecasting</li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Machine / Deep Learning</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>Feature Engineering</li>
-                        <li>Feature Selection</li>
-                        <li>Machine Learning Models</li>
-                        <li>Explainable AI</li>
-                        <li>Uncertainty Quantification</li>
-                        <li>Vision-Language Models</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Neural Dynamical Systems</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>Neural Differential Equations</li>
-                        <li>Neural Stochastic Differential Equations</li>
-                        <li>Neural Delay Differential Equations</li>
-                        <li>Liquid Neural Networks</li>
-                        <li>Deep State-Space Models</li>
-                        <li>Neural Operators</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <hr class="border-neutral-200">
-
-        <!-- CODING SECTION -->
-        <section class="space-y-4">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">code</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Coding</h2>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Languages</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>Python</li>
-                        <li>MATLAB</li>
-                        <li>R</li>
-                        <li>HTML</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Python Libraries</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>PyTorch</li>
-                        <li>scikit-learn</li>
-                        <li>TensorFlow</li>
-                        <li>torchdiffeq</li>
-                        <li>WebDataset</li>
-                        <li>MediaPipe</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Tools</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>Git</li>
-                        <li>Google Colab</li>
-                        <li>Kaggle</li>
-                        <li>Linux Environment</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <hr class="border-neutral-200">
-
-        <!-- SOFTWARE SECTION -->
-        <section class="space-y-4">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">computer</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Software</h2>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">                
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Documents</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>LaTeX</li>
-                        <li>Office Suite</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Graphics and Design</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>3D Slicer</li>
-                        <li>Canva</li>
-                        <li>GIMP</li>
-                        <li>Inkscape</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">3D Modeling</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>SolidWorks</li>
-                        <li>Unity</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <hr class="border-neutral-200">
-
-        <!-- SOFT SECTION -->
-        <section class="space-y-4">
-            <div class="flex items-center gap-1.5 text-neutral-400">
-                <span class="material-symbols-rounded text-lg">touch_app</span>
-                <h2 class="text-xs font-semibold uppercase tracking-widest">Soft skills</h2>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Languages</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>Italian (C2)</li>
-                        <li>English (C1)</li>
-                        <li>Japanese (A1)</li>
-                    </ul>
-                </div>                
-                <div>
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">Transversal</h3>
-                    <ul class="text-sm space-y-1.5 text-neutral-700">
-                        <li>Interfacing with clinicians</li>
-                        <li>Working with international researchers</li>
-                        <li>Presenting research findings</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
 
         </article>
 
         <!-- FOOTER -->
-        <footer class="pt-8 border-t border-neutral-200 text-center sm:text-left">
-            <p class="text-xs text-neutral-400 font-mono">&copy; 2026 Niccolo' Fineschi. This site is static and collects no personal data. Hosted via <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" class="underline hover:text-neutral-600">GitHub Pages</a>.
+        <footer class="mt-auto pt-16 text-xs">
+            <p>&copy; 2026 Niccolo' Fineschi. This site is static and collects no personal data. Personally designed with care. Hosted via <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" class="underline">GitHub Pages</a>.</p>
         </footer>
-    </div>
+    </main>
+
+    <!-- POPUPS -->
+        <div id="pub-amd" class="modal" hidden>
+            <div class="panel">
+                <button type="button" data-close aria-label="Close" class="close"><span class="material-symbols-rounded text-[36px]">close</span></button>
+                <div class="overflow-y-auto h-full flex flex-col px-6 py-16 md:px-10">
+                <div class="my-auto mx-auto w-full max-w-3xl flex flex-col gap-3">
+                    <img src="amdlatent.png" alt="" class="mx-auto h-56 max-w-full object-contain">
+                    <h2 class="text-center text-xl font-bold mt-4">Exploring the Latent Structure of AMD Severity Using Retinal Foundation Models</h2>
+                    <p class="text-center text-sm italic"><b>Fineschi N.</b>, Panic J., Watanabe A., Hayashi H., Nishimura K., Maeno Y., Rosati S., Balestra G., Nishida K., Nagahara H.</p>
+                    <div class="meta"><span class="ok ico-link"><span class="material-symbols-rounded text-[24px]">verified</span>Accepted</span><span class="ico-link"><span class="material-symbols-rounded text-[24px]">location_on</span>IEEE BHI 2026 (Hong Kong)</span><a href="https://arxiv.org/abs/2610.14138" target="_blank" class="ico-link "><span class="material-symbols-rounded text-[20px]">two_pager</span><span>Pre-print</span></a><a href="https://github.com/niccofine/AMD-Latent" target="_blank" class="ico-link "><svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a></div>
+                    <h3 class="font-bold mt-4">At a glance:</h3>
+                    <ul class="list-disc pl-6">
+                        <li>Probed frozen CLIP-style encoders on AREDS fundus images;</li>
+                        <li>Linked clinical AMD phenotypes to latent dimensions;</li>
+                        <li>Implemented several current-status AMD classifiers;</li>
+                        <li>Interpreted the results using SHAP and attention-feature maps.</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div id="pub-glance" class="modal" hidden>
+            <div class="panel">
+                <button type="button" data-close aria-label="Close" class="close"><span class="material-symbols-rounded text-[36px]">close</span></button>
+                <div class="overflow-y-auto h-full flex flex-col px-6 py-16 md:px-10">
+                <div class="my-auto mx-auto w-full max-w-3xl flex flex-col gap-3">
+                    <img src="glance.png" alt="" class="mx-auto h-56 max-w-full object-contain">
+                    <h2 class="text-center text-xl font-bold mt-4">A GLANCE into the Future: Grade-Guided Longitudinal AMD Networks for Continuous-Time Evolution of AMD Progression</h2>
+                    <p class="text-center text-sm italic">Panic J., <b>Fineschi N.</b>, Maeno Y., Hayashi H., Nishimura K., Watanabe A., Rosati S., Balestra G., Nishida K., Nagahara H.</p>
+                    <div class="meta"><span class="warn ico-link"><span class="material-symbols-rounded text-[24px]">find_in_page</span>Under review</span><span class="ico-link"><span class="material-symbols-rounded text-[24px]">location_on</span>IEEE ISBI 2027 (Lausanne)</span><a href="https://github.com/niccofine/GLANCE" target="_blank" class="ico-link "><svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a></div>
+                    <h3 class="font-bold mt-4">At a glance:</h3>
+                    <ul class="list-disc pl-6">
+                        <li>Introduced a novel framework for AMD trajectories forecasting;</li>
+                        <li>Combined image representations with clinical covariates;</li>
+                        <li>Benchmarked on classic Cox, RNN, LSTM approaches;</li>
+                        <li>Benchmarked on continuous-time Liquid Neural Network and Neural Operator.</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+                <div id="p-rectal" class="modal" hidden>
+            <div class="panel">
+                <button type="button" data-close aria-label="Close" class="close"><span class="material-symbols-rounded text-[36px]">close</span></button>
+                <div class="overflow-y-auto h-full flex flex-col px-6 py-16 md:px-10">
+                <div class="my-auto mx-auto w-full max-w-3xl flex flex-col gap-3">
+                    <img src="CADs.jpg" alt="" class="mx-auto h-56 max-w-full object-cover">
+                    <h2 class="text-center text-xl font-bold mt-4">Rectal cancer CAD systems</h2>
+                    <p class="text-center text-sm italic">Using T2-weighted MRI images and ADC maps</p>
+                    <h3 class="font-bold mt-4">At a glance:</h3>
+                    <ul class="list-disc pl-6">
+                        <li>Development of CAD systems for tumor segmentation;</li>
+                        <li>Development of CAD systems for treatment response prediction;</li>
+                        <li>Using radiomics features;</li>
+                        <li>Investigated volumetric prediction fusion approaches from per-slice information.</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div id="p-cells" class="modal" hidden>
+            <div class="panel">
+                <button type="button" data-close aria-label="Close" class="close"><span class="material-symbols-rounded text-[36px]">close</span></button>
+                <div class="overflow-y-auto h-full flex flex-col px-6 py-16 md:px-10">
+                <div class="my-auto mx-auto w-full max-w-3xl flex flex-col gap-3">
+                    <img src="cells.jpg" alt="" class="mx-auto h-56 max-w-full object-cover">
+                    <h2 class="text-center text-xl font-bold mt-4">Cardiosphere cell segmentation</h2>
+                    <p class="text-center text-sm italic">Using fluorescence microscopy images</p>
+                    <div class="meta"><a href="https://drive.google.com/file/d/1Cd1WitPGMtQ5XtI3bOM5Fg7MWlGrn0wS/view" target="_blank" class="ico-link "><span class="material-symbols-rounded text-[20px]">two_pager</span><span>Report</span></a><a href="https://github.com/niccofine/Fluorescence-Microscopy" target="_blank" class="ico-link "><svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a></div>
+                    <h3 class="font-bold mt-4">At a glance:</h3>
+                    <ul class="list-disc pl-6">
+                        <li>Implementation of a deep learning pipeline;</li>
+                        <li>Cell segmentation;</li>
+                        <li>Using transfer learning through MMSegmentation models;</li>
+                        <li>Using state-of-the-art detection models (Detectron2).</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div id="p-spine" class="modal" hidden>
+            <div class="panel">
+                <button type="button" data-close aria-label="Close" class="close"><span class="material-symbols-rounded text-[36px]">close</span></button>
+                <div class="overflow-y-auto h-full flex flex-col px-6 py-16 md:px-10">
+                <div class="my-auto mx-auto w-full max-w-3xl flex flex-col gap-3">
+                    <img src="backbone.png" alt="" class="mx-auto h-56 max-w-full object-contain">
+                    <h2 class="text-center text-xl font-bold mt-4">Spine segmentation</h2>
+                    <p class="text-center text-sm italic">Using CT-scan images</p>
+                    <h3 class="font-bold mt-4">At a glance:</h3>
+                    <ul class="list-disc pl-6">
+                        <li>Implementation of a deep learning pipeline;</li>
+                        <li>Backbone spine segmentation;</li>
+                        <li>Using transfer learning through MMSegmentation models;</li>
+                        <li>Placing at fifth position on an internal academic contest.</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div id="p-gait" class="modal" hidden>
+            <div class="panel">
+                <button type="button" data-close aria-label="Close" class="close"><span class="material-symbols-rounded text-[36px]">close</span></button>
+                <div class="overflow-y-auto h-full flex flex-col px-6 py-16 md:px-10">
+                <div class="my-auto mx-auto w-full max-w-3xl flex flex-col gap-3">
+                    <img src="gait.png" alt="" class="mx-auto h-56 max-w-full object-contain">
+                    <h2 class="text-center text-xl font-bold mt-4">Gait status prediction</h2>
+                    <p class="text-center text-sm italic">Using muscle synergies from lower-limb EMG signals</p>
+                    <div class="meta"><a href="https://drive.google.com/file/d/1umyPUnR5D9xPUcjqCPrT3J78POkCGkZw/view?usp=sharing" target="_blank" class="ico-link "><span class="material-symbols-rounded text-[20px]">two_pager</span><span>Report</span></a><a href="https://github.com/niccofine/Locomotion-Type" target="_blank" class="ico-link "><svg class="size-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></a></div>
+                    <h3 class="font-bold mt-4">At a glance:</h3>
+                    <ul class="list-disc pl-6">
+                        <li>Development of a classifier for walk/run prediction;</li>
+                        <li>Trained on just 30 subjects, testing on a 17-times bigger external dataset;</li>
+                        <li>Obtained a balanced accuracy of 0.92 on test set;</li>
+                        <li>Supported by MANOVA and PCA analysis.</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div id="p-fuzzy" class="modal" hidden>
+            <div class="panel">
+                <button type="button" data-close aria-label="Close" class="close"><span class="material-symbols-rounded text-[36px]">close</span></button>
+                <div class="overflow-y-auto h-full flex flex-col px-6 py-16 md:px-10">
+                <div class="my-auto mx-auto w-full max-w-3xl flex flex-col gap-3">
+                    <img src="fuzzy.png" alt="" class="mx-auto h-56 max-w-full object-contain">
+                    <h2 class="text-center text-xl font-bold mt-4">Prediction of ventilation weaning</h2>
+                    <p class="text-center text-sm italic">Using tabular clinical data</p>
+                    <h3 class="font-bold mt-4">At a glance:</h3>
+                    <ul class="list-disc pl-6">
+                        <li>Analyzed data imputation strategies;</li>
+                        <li>Probing multiple data reduction strategies;</li>
+                        <li>Implementation of multiple predictors;</li>
+                        <li>Explored fuzzy logic approaches.</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div id="p-heart" class="modal" hidden>
+            <div class="panel">
+                <button type="button" data-close aria-label="Close" class="close"><span class="material-symbols-rounded text-[36px]">close</span></button>
+                <div class="overflow-y-auto h-full flex flex-col px-6 py-16 md:px-10">
+                <div class="my-auto mx-auto w-full max-w-3xl flex flex-col gap-3">
+                    <img src="telemonitoring.png" alt="" class="mx-auto h-56 max-w-full object-contain">
+                    <h2 class="text-center text-xl font-bold mt-4">Heart failure telemonitoring</h2>
+                    <p class="text-center text-sm italic">Platform design</p>
+                    <div class="meta"><a href="https://app.moqups.com/voigMKIGWRsIYGyN91ITTcwquHtaKvwR/view/page/a461a87d8" target="_blank" class="ico-link "><span class="material-symbols-rounded text-[20px]">devices</span><span>Interface mockup (Italian)</span></a></div>
+                    <h3 class="font-bold mt-4">At a glance:</h3>
+                    <ul class="list-disc pl-6">
+                        <li>Clinical problem analysis;</li>
+                        <li>UML process design;</li>
+                        <li>User interface modeling;</li>
+                        <li>Software simulation.</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div id="p-depr" class="modal" hidden>
+            <div class="panel">
+                <button type="button" data-close aria-label="Close" class="close"><span class="material-symbols-rounded text-[36px]">close</span></button>
+                <div class="overflow-y-auto h-full flex flex-col px-6 py-16 md:px-10">
+                <div class="my-auto mx-auto w-full max-w-3xl flex flex-col gap-3">
+                    <img src="depression.png" alt="" class="mx-auto h-56 max-w-full object-contain">
+                    <h2 class="text-center text-xl font-bold mt-4">Depression detection system</h2>
+                    <p class="text-center text-sm italic">Pipeline design using video, speech and heart rate data</p>
+                    <div class="meta"><a href="https://drive.google.com/file/d/1KinLwCMii255C_tEJHyf5u8FaEo90LgQ/view?usp=sharing" target="_blank" class="ico-link "><span class="material-symbols-rounded text-[20px]">two_pager</span><span>Report</span></a></div>
+                    <h3 class="font-bold mt-4">At a glance:</h3>
+                    <ul class="list-disc pl-6">
+                        <li>Design of a hybrid deep / machine learning system;</li>
+                        <li>Multimodal fusion design approach;</li>
+                        <li>Exploring affective computing state-of-the-art;</li>
+                        <li>Producing scientific framework idea.</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
 
     <script>
         const themeBtn = document.getElementById('theme-toggle');
@@ -952,30 +534,68 @@
         });
         new MutationObserver(syncThemeIcon).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-        const tabLinks = document.querySelectorAll('nav a[href^="#"]');
-        const tabIds = [...tabLinks].map(a => a.getAttribute('href').slice(1));
+        const frame = document.getElementById('frame');
+        const views = [...document.querySelectorAll('[data-view]')];
+        const navLinks = document.querySelectorAll('nav a[data-nav]');
+        const modals = document.querySelectorAll('.modal');
 
-        function showTab(id) {
-            if (!tabIds.includes(id)) id = 'research';
-            tabIds.forEach(t => document.getElementById(t).hidden = t !== id);
-            tabLinks.forEach(a => {
-                const active = a.getAttribute('href') === '#' + id;
-                a.classList.toggle('bg-neutral-200', active);
-                a.classList.toggle('hover:bg-neutral-100', !active);
-                a.classList.toggle('text-neutral-900', active);
-                a.toggleAttribute('aria-current', active);
-            });
+        const closeModal = m => {
+            if (m.hidden || m.classList.contains('closing')) return;
+            m.classList.add('closing');
+            m.querySelector('.panel').addEventListener('animationend', () => {
+                m.hidden = true;
+                m.classList.remove('closing');
+            }, { once: true });
+        };
+        const closeModals = () => modals.forEach(closeModal);
+
+        function showView(id) {
+            if (!views.some(v => v.dataset.view === id)) id = 'home';
+            views.forEach(v => v.hidden = v.dataset.view !== id);
+            const active = id === 'eyes' ? 'home' : id;
+            navLinks.forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === active));
+            closeModals();
+            frame.scrollTop = 0;
         }
 
-        tabLinks.forEach(a => a.addEventListener('click', e => {
-            e.preventDefault();
-            const id = a.getAttribute('href').slice(1);
-            history.replaceState(null, '', '#' + id);
-            showTab(id);
-        }));
+        window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
+        showView(location.hash.slice(1));
 
-        window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
-        showTab(location.hash.slice(1));
+        document.querySelectorAll('[data-modal]').forEach(b => b.addEventListener('click', () => {
+            document.getElementById(b.dataset.modal).hidden = false;
+        }));
+        modals.forEach(m => m.addEventListener('click', e => {
+            if (e.target === m || e.target.closest('[data-close]')) closeModal(m);
+        }));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+
+        document.querySelectorAll('.carousel').forEach(c => {
+            const track = c.querySelector('.track');
+            const [prev, next] = c.querySelectorAll('.arrow');
+            const sync = () => {
+                const atStart = track.scrollLeft < 2;
+                const atEnd = track.scrollLeft + track.clientWidth > track.scrollWidth - 2;
+                prev.toggleAttribute('data-off', atStart);
+                next.toggleAttribute('data-off', atEnd);
+                track.style.setProperty('--fl', atStart ? 0 : 1);
+                track.style.setProperty('--fr', atEnd ? 0 : 1);
+            };
+            [prev, next].forEach(b => b.addEventListener('click', () => {
+                track.scrollBy({ left: b.dataset.dir * track.clientWidth * 0.8, behavior: 'smooth' });
+            }));
+            track.addEventListener('scroll', sync);
+            new ResizeObserver(sync).observe(track);
+        });
+
+        document.querySelectorAll('.card, .arrow').forEach(el => el.addEventListener('pointerdown', e => {
+            const r = el.getBoundingClientRect();
+            const d = Math.max(r.width, r.height) * 2;
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple';
+            Object.assign(ripple.style, { width: d + 'px', height: d + 'px', left: e.clientX - r.left - d / 2 + 'px', top: e.clientY - r.top - d / 2 + 'px' });
+            el.append(ripple);
+            ripple.addEventListener('animationend', () => ripple.remove());
+        }));
     </script>
 
 </body>
