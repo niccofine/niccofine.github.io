@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="116.308mm" height="113.42956mm" viewBox="0 0 116.308 113.42956" version="1.1"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <radialGradient id="fundus" cx="0.45" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#f2a65a"/>
+      <stop offset="0.7" stop-color="#d4622a"/>
+      <stop offset="1" stop-color="#8f3415"/>
+    </radialGradient>
+    <radialGradient id="eyeL_a" xlink:href="#fundus" cx="41.9" cy="55.9" fx="41.9" fy="55.9" r="25.2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.999978,0,0,1,127.1446,45.451498)"/>
+    <radialGradient id="eyeR_a" xlink:href="#fundus" cx="105.9" cy="55.9" fx="105.9" fy="55.9" r="25.2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.999978,0,0,1,127.1446,45.451498)"/>
+    <radialGradient id="eyeL_b" xlink:href="#fundus" cx="41.9" cy="55.9" fx="41.9" fy="55.9" r="25.2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.999978,0,0,1,58.638268,129.02076)"/>
+    <radialGradient id="eyeR_b" xlink:href="#fundus" cx="105.9" cy="55.9" fx="105.9" fy="55.9" r="25.2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.999978,0,0,1,58.638268,129.02076)"/>
+    <radialGradient id="eyeL_c" xlink:href="#fundus" cx="41.9" cy="55.9" fx="41.9" fy="55.9" r="25.2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.999978,0,0,1,23.311833,214.94162)"/>
+    <radialGradient id="eyeR_c" xlink:href="#fundus" cx="105.9" cy="55.9" fx="105.9" fy="55.9" r="25.2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.999978,0,0,1,23.311833,214.94162)"/>
+    <radialGradient id="eyeL_d" xlink:href="#fundus" cx="41.9" cy="55.9" fx="41.9" fy="55.9" r="25.2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.999978,0,0,1,58.638268,159.02076)"/>
+    <radialGradient id="eyeR_d" xlink:href="#fundus" cx="105.9" cy="55.9" fx="105.9" fy="55.9" r="25.2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.999978,0,0,1,58.638268,159.02076)"/>
+    <linearGradient id="linearGradient38">
+      <stop offset="0" style="stop-color:#f0a157;stop-opacity:0"/>
+      <stop offset="1" style="stop-color:#f0a157;stop-opacity:1"/>
+    </linearGradient>
+    <radialGradient id="radialGradient39" xlink:href="#linearGradient38" cx="148.1537" cy="274.66235" fx="148.1537" fy="274.66235" r="10.380338" gradientTransform="matrix(1,0,0,0.91432875,0,23.530669)" gradientUnits="userSpaceOnUse"/>
+    <linearGradient id="linearGradient44">
+      <stop offset="0" style="stop-color:#af491f;stop-opacity:1"/>
+      <stop offset="1" style="stop-color:#af491f;stop-opacity:0"/>
+    </linearGradient>
+    <radialGradient id="radialGradient46" xlink:href="#linearGradient44" cx="54.183609" cy="148.99826" fx="54.183609" fy="148.99826" r="10.233403" gradientTransform="matrix(1,0,0,0.33211551,0,99.513629)" gradientUnits="userSpaceOnUse"/>
+    <radialGradient id="radialGradient46-7" xlink:href="#linearGradient44" cx="52.179459" cy="168.39485" fx="52.179459" fy="168.39485" r="10.233403" gradientTransform="matrix(0.99912367,0.04185562,-0.0279777,0.66784772,4.7570265,40.794051)" gradientUnits="userSpaceOnUse"/>
+  </defs>
+
+  <g transform="translate(-74.083334,162.45417)">
+
+    <g transform="matrix(0.26458333,0,0,0.26458333,152.01574,-140.82236)">
+      <polygon points="238.8,367 224.9,375 224.9,185 238.8,177" fill="#dcdce1" stroke="#2f3241" stroke-width="1.4" stroke-linejoin="round" transform="translate(-94.45839,-109.74509)"/>
+      <polygon points="238.8,177 108.9,102 95,110 224.9,185" fill="#ececef" stroke="#2f3241" stroke-width="1.4" stroke-linejoin="round" transform="translate(-94.45839,-109.74509)"/>
+      <path d="M 0,0 H 150 V 190 H 0 Z" fill="#ffffff" stroke="#2f3241" stroke-width="1.4" transform="matrix(0.866,0.5,0,1,0.54161,0.254908)"/>
+      <rect x="400.14035" y="-602.22382" width="117.32378" height="159.86638" rx="5.640327" fill="#eef0f4" transform="matrix(0.86601905,0.500011,0,1,-328.02902,419.49093)"/>
+      <rect x="392.86987" y="-591.80811" width="117.32378" height="159.86638" rx="5.640327" fill="#2f3241" transform="matrix(0.86601905,0.500011,0,1,-328.02902,419.49093)"/>
+      <g transform="translate(-328.02902,249.49093) matrix(0.86601905,0.500011,0,1,0,170)">
+        <ellipse cx="482.96341" cy="-518.38245" rx="5" ry="5" fill="#fef3c7"/>
+        <ellipse cx="499.80615" cy="-523.03552" rx="5" ry="5" fill="#fef3c7"/>
+        <ellipse cx="401.55072" cy="-449.09998" rx="5" ry="5" fill="#e0f2fe"/>
+        <ellipse cx="476.22275" cy="-479.42908" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="473.81683" cy="-569.51672" rx="5" ry="5" fill="#f3e8ff"/>
+        <ellipse cx="417.66888" cy="-571.97327" rx="5" ry="5" fill="#fee2e2"/>
+        <ellipse cx="464.31812" cy="-578.85004" rx="5" ry="5" fill="#f3e8ff"/>
+        <ellipse cx="445.47171" cy="-539.43048" rx="5" ry="5" fill="#fee2e2"/>
+        <ellipse cx="491.85092" cy="-516.59351" rx="5" ry="5" fill="#fef3c7"/>
+        <ellipse cx="410.43817" cy="-474.8468" rx="5" ry="5" fill="#e0f2fe"/>
+        <ellipse cx="418.80405" cy="-449.49121" rx="5" ry="5" fill="#e0f2fe"/>
+        <ellipse cx="456.94684" cy="-503.55981" rx="5" ry="5" fill="#fef3c7"/>
+        <ellipse cx="481.10089" cy="-449.80225" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="468.48587" cy="-526.7218" rx="5" ry="5" fill="#f3e8ff"/>
+        <ellipse cx="439.17212" cy="-509.59839" rx="5" ry="5" fill="#fef3c7"/>
+        <ellipse cx="435.6777" cy="-540.49652" rx="5" ry="5" fill="#fee2e2"/>
+        <ellipse cx="406.57971" cy="-447.95642" rx="5" ry="5" fill="#e0f2fe"/>
+        <ellipse cx="472.00043" cy="-541.31927" rx="5" ry="5" fill="#f3e8ff"/>
+        <ellipse cx="412.06311" cy="-538.72736" rx="5" ry="5" fill="#fee2e2"/>
+        <ellipse cx="445.21381" cy="-443.03979" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="456.72894" cy="-462.08527" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="467.15924" cy="-466.95203" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="477.01871" cy="-489.89142" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="486.1319" cy="-555.22791" rx="5" ry="5" fill="#f3e8ff"/>
+        <ellipse cx="425.59183" cy="-502.18811" rx="5" ry="5" fill="#fef3c7"/>
+        <ellipse cx="466.08713" cy="-533.49689" rx="5" ry="5" fill="#f3e8ff"/>
+        <ellipse cx="470.29276" cy="-456.39868" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="443.80072" cy="-560.02252" rx="5" ry="5" fill="#fee2e2"/>
+        <ellipse cx="499.33478" cy="-508.36371" rx="5" ry="5" fill="#fef3c7"/>
+        <ellipse cx="486.90573" cy="-565.41577" rx="5" ry="5" fill="#f3e8ff"/>
+        <ellipse cx="420.81656" cy="-511.81738" rx="5" ry="5" fill="#fef3c7"/>
+        <ellipse cx="430.44916" cy="-522.42822" rx="5" ry="5" fill="#fef3c7"/>
+        <ellipse cx="425.32211" cy="-564.29327" rx="5" ry="5" fill="#fee2e2"/>
+        <ellipse cx="471.0856" cy="-493.06299" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="480.56259" cy="-467.39575" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="472.40002" cy="-562.65424" rx="5" ry="5" fill="#f3e8ff"/>
+        <ellipse cx="449.54175" cy="-481.74487" rx="5" ry="5" fill="#e0f2fe"/>
+        <ellipse cx="438.13971" cy="-461.40973" rx="5" ry="5" fill="#e0f2fe"/>
+        <ellipse cx="474.13507" cy="-498.52533" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="491.48468" cy="-551.24896" rx="5" ry="5" fill="#f3e8ff"/>
+        <ellipse cx="402.99268" cy="-460.4624" rx="5" ry="5" fill="#e0f2fe"/>
+        <ellipse cx="471.21777" cy="-447.26245" rx="5" ry="5" fill="#dcfce7"/>
+        <ellipse cx="479.43088" cy="-559.30054" rx="5" ry="5" fill="#f3e8ff"/>
+        <ellipse cx="439.02567" cy="-482.29755" rx="5" ry="5" fill="#e0f2fe"/>
+        <ellipse cx="423.80878" cy="-482.38959" rx="5" ry="5" fill="#e0f2fe"/>
+        <ellipse cx="407.22794" cy="-550.6969" rx="5" ry="5" fill="#fee2e2"/>
+        <ellipse cx="451.08368" cy="-474.13025" rx="5" ry="5" fill="#e0f2fe"/>
+        <ellipse cx="408.60016" cy="-558.50397" rx="5" ry="5" fill="#fee2e2"/>
+      </g>
+    </g>
+
+    <g>
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.92857;0.98571;1" dur="7s" repeatCount="indefinite"/>
+
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.65;0.69286;1" dur="7s" repeatCount="indefinite"/>
+        <g transform="matrix(0.26458333,0,0,0.26458333,65.224732,-119.26122)">
+          <g transform="matrix(0.86601905,0.500011,0,1,0,0)">
+            <rect x="150.64963" y="63.138367" width="56" height="64" rx="6" fill="#dcfce7"/>
+            <rect x="214.64813" y="63.948166" width="56" height="64" rx="6" fill="#dcfce7"/>
+            <rect x="143.14395" y="71.451004" width="56" height="64" rx="6" fill="#2b3142" stroke="#2f3241" stroke-width="1.3"/>
+            <rect x="207.14255" y="71.451004" width="56" height="64" rx="6" fill="#2b3142" stroke="#2f3241" stroke-width="1.3"/>
+            <ellipse cx="171.14334" cy="103.4509" rx="21" ry="21" fill="url(#eyeL_a)"/>
+            <ellipse cx="180.14319" cy="100.4509" rx="5" ry="5" fill="#f7d39b"/>
+            <ellipse cx="235.14194" cy="103.4509" rx="21" ry="21" fill="url(#eyeR_a)"/>
+            <ellipse cx="226.14215" cy="100.4509" rx="5" ry="5" fill="#f7d39b"/>
+          </g>
+        </g>
+      </g>
+
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.52143;0.56429;1" dur="7s" repeatCount="indefinite"/>
+        <g transform="matrix(0.26458333,0,0,0.26458333,65.224732,-169.53205)">
+          <g transform="matrix(0.86601905,0.500011,0,1,0,0)">
+            <rect x="82.143295" y="176.70764" width="56" height="64" rx="6" fill="#e0f2fe"/>
+            <rect x="146.1418" y="177.51744" width="56" height="64" rx="6" fill="#e0f2fe"/>
+            <rect x="74.637619" y="185.02028" width="56" height="64" rx="6" fill="#2b3142" stroke="#2f3241" stroke-width="1.3"/>
+            <rect x="138.63622" y="185.02028" width="56" height="64" rx="6" fill="#2b3142" stroke="#2f3241" stroke-width="1.3"/>
+            <ellipse cx="102.63701" cy="217.02017" rx="21" ry="21" fill="url(#eyeL_d)"/>
+            <ellipse cx="111.63686" cy="214.02017" rx="5" ry="5" fill="#f7d39b"/>
+            <ellipse cx="166.63562" cy="217.02017" rx="21" ry="21" fill="url(#eyeR_d)"/>
+            <ellipse cx="157.63583" cy="214.02017" rx="5" ry="5" fill="#f7d39b"/>
+          </g>
+          <path fill="url(#radialGradient39)" transform="translate(0.35788381,33.077801)"
+                d="m 142.80584,269.8687 0.0188,-0.60233 a 3.014678,3.014678 139.84854 0 1 3.42793,-2.89185 l 1.57765,0.21912 a 6.3456807,6.3456807 167.10857 0 0 4.39291,-1.00542 2.7217794,2.7217794 20.034114 0 1 4.03909,1.47283 l 0.55413,1.57712 a 27.858466,27.858466 76.15769 0 1 1.2815,5.20077 l 0.36822,2.51614 a 6.4469026,6.4469026 107.75259 0 1 -1.72825,5.39819 l -0.10614,0.11057 a 7.4464936,7.4464936 160.2985 0 1 -6.24913,2.2377 l -6.1005,-0.72378 a 7.0897302,7.0897302 23.840284 0 1 -3.808,-1.68273 l -1.62155,-1.40534 a 3.1273967,3.1273967 90.812516 0 1 0.0678,-4.78381 l 1.85324,-1.5163 a 5.5483507,5.5483507 116.25026 0 0 2.03222,-4.12088 z"/>
+        </g>
+      </g>
+
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.39286;0.43571;1" dur="7s" repeatCount="indefinite"/>
+        <g transform="matrix(0.26458333,0,0,0.26458333,65.224732,-204.45705)">
+          <g transform="matrix(0.86601905,0.500011,0,1,0,0)">
+            <rect x="46.816864" y="232.62849" width="56" height="64" rx="6" fill="#fef3c7"/>
+            <rect x="110.81537" y="233.43831" width="56" height="64" rx="6" fill="#fef3c7"/>
+            <rect x="39.311188" y="240.94115" width="56" height="64" rx="6" fill="#2b3142" stroke="#2f3241" stroke-width="1.3"/>
+            <rect x="103.30977" y="240.94115" width="56" height="64" rx="6" fill="#2b3142" stroke="#2f3241" stroke-width="1.3"/>
+            <ellipse cx="67.310585" cy="272.94101" rx="21" ry="21" fill="url(#eyeL_c)"/>
+            <ellipse cx="76.310432" cy="269.94101" rx="5" ry="5" fill="#f7d39b"/>
+            <ellipse cx="131.30917" cy="272.94101" rx="21" ry="21" fill="url(#eyeR_c)"/>
+            <ellipse cx="122.30938" cy="269.94101" rx="5" ry="5" fill="#f7d39b"/>
+          </g>
+          <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="url(#radialGradient46)" transform="translate(0,162)"
+                  d="m 63.417012,150.46473 -3.558921,-0.0155 a 5.713884,5.713884 26.043138 0 1 -4.467714,-2.18322 l -1.502894,-1.91238 a 6.702484,6.702484 31.235454 0 0 -4.033036,-2.4459 l -3.993217,-0.74976"/>
+            <path stroke="url(#radialGradient46)" transform="translate(11.107796,171.1947)"
+                  d="m 57.545972,143.37899 -1.763388,5.73465 a 2.7578218,2.7578218 152.1301 0 1 -3.450036,1.82438 2.55226,2.55226 141.89578 0 0 -2.225045,1.74492 l -1.007078,1.20484"/>
+            <path stroke="url(#radialGradient46-7)" transform="translate(1.049793,140.4004)"
+                  d="m 60.553941,161.05809 -4.136974,-6.89496 a 3.3136315,3.3136315 18.732431 0 0 -4.059707,-1.3767 l -1.198871,0.47398 a 2.7700833,2.7700833 20.716393 0 1 -3.486704,-1.31866 l -2.721478,-5.34216"/>
+          </g>
+        </g>
+      </g>
+
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.26429;0.30714;1" dur="7s" repeatCount="indefinite"/>
+        <g transform="matrix(0.26458333,0,0,0.26458333,65.224732,-201.81122)">
+          <g transform="matrix(0.86601905,0.500011,0,1,0,0)">
+            <rect x="82.143295" y="146.70764" width="56" height="64" rx="6" fill="#f3e8ff"/>
+            <rect x="146.1418" y="147.51744" width="56" height="64" rx="6" fill="#f3e8ff"/>
+            <rect x="74.637619" y="155.02028" width="56" height="64" rx="6" fill="#2b3142" stroke="#2f3241" stroke-width="1.3"/>
+            <rect x="138.63622" y="155.02028" width="56" height="64" rx="6" fill="#2b3142" stroke="#2f3241" stroke-width="1.3"/>
+            <ellipse cx="102.63701" cy="187.02017" rx="21" ry="21" fill="url(#eyeL_b)"/>
+            <ellipse cx="111.63686" cy="184.02017" rx="5" ry="5" fill="#f7d39b"/>
+            <ellipse cx="166.63562" cy="187.02017" rx="21" ry="21" fill="url(#eyeR_b)"/>
+            <ellipse cx="157.63583" cy="184.02017" rx="5" ry="5" fill="#f7d39b"/>
+          </g>
+          <g fill="#2b3142" stroke="#2b3142" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path transform="translate(0,152)" d="m 77.436994,72.776 2.530621,-0.10122 0.101224,1.61959 -2.328171,-0.10122 -1.113473,1.41715 -0.101225,-1.01225 z"/>
+            <path transform="translate(0,122)" d="m 90.8678,127.59763 1.417148,-1.72082 0.101224,1.61959 -2.328171,-0.10122 -1.113473,1.41715 -0.101225,-1.01225 z"/>
+          </g>
+        </g>
+      </g>
+
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.13571;0.17857;1" dur="7s" repeatCount="indefinite"/>
+        <g transform="matrix(0.26458333,0,0,0.26458333,65.224732,-199.69455)">
+          <g transform="matrix(0.86601905,0.500011,0,1,0,0)">
+            <rect x="150.64963" y="63.138367" width="56" height="64" rx="6" fill="#fee2e2"/>
+            <rect x="214.64813" y="63.948166" width="56" height="64" rx="6" fill="#fee2e2"/>
+            <rect x="143.14395" y="71.451004" width="56" height="64" rx="6" fill="#2b3142" stroke="#2f3241" stroke-width="1.3"/>
+            <rect x="207.14255" y="71.451004" width="56" height="64" rx="6" fill="#2b3142" stroke="#2f3241" stroke-width="1.3"/>
+            <ellipse cx="171.14334" cy="103.4509" rx="21" ry="21" fill="url(#eyeL_a)"/>
+            <ellipse cx="180.14319" cy="100.4509" rx="5" ry="5" fill="#f7d39b"/>
+            <ellipse cx="235.14194" cy="103.4509" rx="21" ry="21" fill="url(#eyeR_a)"/>
+            <ellipse cx="226.14215" cy="100.4509" rx="5" ry="5" fill="#f7d39b"/>
+          </g>
+          <g fill="#f7d39b" transform="translate(0,-30)">
+            <circle cx="208.5" cy="252.5" r="0.5"/><circle cx="207.28531" cy="251.74081" r="0.5"/>
+            <circle cx="205.76692" cy="256.59961" r="0.5"/><circle cx="207.1196" cy="257.20856" r="0.5"/>
+            <circle cx="207.95551" cy="256.48773" r="0.5"/><circle cx="207.5" cy="256.5" r="0.5"/>
+            <circle cx="205.94327" cy="257.4494" r="0.5"/><circle cx="205.5" cy="257.5" r="0.5"/>
+            <circle cx="204.43713" cy="256.53836" r="0.5"/><circle cx="208.7653" cy="256.13507" r="0.5"/>
+            <circle cx="209.5" cy="255.5" r="0.5"/><circle cx="209.5" cy="256.5" r="0.5"/>
+            <circle cx="209.14571" cy="257.69019" r="0.5"/><circle cx="208.5" cy="257.5" r="0.5"/>
+            <circle cx="208.5" cy="258.5" r="0.5"/><circle cx="204.53215" cy="253.53008" r="0.5"/>
+            <circle cx="205.51505" cy="253.69035" r="0.5"/><circle cx="206.05394" cy="253.3112" r="0.5"/>
+            <circle cx="205.44554" cy="253.0249" r="0.5"/><circle cx="205.01816" cy="254.06276" r="0.5"/>
+            <circle cx="205.73392" cy="255.0249" r="0.5"/><circle cx="206.62656" cy="254.34491" r="0.5"/>
+            <circle cx="204.26245" cy="254.94917" r="0.5"/><circle cx="203.37396" cy="253.66493" r="0.5"/>
+            <circle cx="204.37811" cy="252.41649" r="0.5"/><circle cx="203.69191" cy="252.23962" r="0.5"/>
+            <circle cx="206.52541" cy="252.56172" r="0.5"/><circle cx="205.19295" cy="251.52386" r="0.5"/>
+            <circle cx="205.05394" cy="251.3112" r="0.5"/><circle cx="206.02023" cy="251.38278" r="0.5"/>
+            <circle cx="208.05394" cy="254.3112" r="0.5"/><circle cx="208.05394" cy="255.3112" r="0.5"/>
+            <circle cx="207.08765" cy="255.52594" r="0.5"/><circle cx="207.34024" cy="253.19969" r="0.5"/>
+          </g>
+        </g>
+      </g>
+
+      <g fill="none" stroke-width="0.529167" stroke-dasharray="1" stroke-dashoffset="1">
+        <path pathLength="1" stroke="#fecaca" d="M 158.35066,-121.6645 L 125.73665,-137.44047">
+          <animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;0.06429;0.12857;1" dur="7s" repeatCount="indefinite"/>
+        </path>
+        <path pathLength="1" stroke="#e9d5ff" d="M 173.37627,-110.70013 L 109.85542,-127.00637">
+          <animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;0.19286;0.25714;1" dur="7s" repeatCount="indefinite"/>
+        </path>
+        <path pathLength="1" stroke="#efc0ad" d="M 169.9016,-102.54546 L 101.91137,-111.57949">
+          <animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;0.32143;0.38571;1" dur="7s" repeatCount="indefinite"/>
+        </path>
+        <path pathLength="1" stroke="#bae6fd" d="M 158.51896,-94.426434 L 110.07277,-86.113247">
+          <animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;0.45;0.51429;1" dur="7s" repeatCount="indefinite"/>
+        </path>
+        <path pathLength="1" stroke="#bbf7d0" d="M 173.04011,-85.656299 L 125.80595,-57.117306">
+          <animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;0.57857;0.64286;1" dur="7s" repeatCount="indefinite"/>
+        </path>
+      </g>
+
+      <circle cx="158.35066" cy="-121.6645" r="0" fill="#fecaca"><animate attributeName="r" values="0;0;0.85;0.66;0.66" keyTimes="0;0.04286;0.07143;0.09286;1" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="125.73665" cy="-137.44047" r="0" fill="#fecaca"><animate attributeName="r" values="0;0;0.85;0.66;0.66" keyTimes="0;0.12143;0.15;0.17143;1" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="173.37627" cy="-110.70013" r="0" fill="#e9d5ff"><animate attributeName="r" values="0;0;0.85;0.66;0.66" keyTimes="0;0.17143;0.2;0.22143;1" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="109.85542" cy="-127.00637" r="0" fill="#e9d5ff"><animate attributeName="r" values="0;0;0.85;0.66;0.66" keyTimes="0;0.25;0.27857;0.3;1" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="169.9016" cy="-102.54546" r="0" fill="#efc0ad"><animate attributeName="r" values="0;0;0.85;0.66;0.66" keyTimes="0;0.3;0.32857;0.35;1" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="101.91137" cy="-111.57949" r="0" fill="#efc0ad"><animate attributeName="r" values="0;0;0.85;0.66;0.66" keyTimes="0;0.37857;0.40714;0.42857;1" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="158.51896" cy="-94.426434" r="0" fill="#bae6fd"><animate attributeName="r" values="0;0;0.85;0.66;0.66" keyTimes="0;0.42857;0.45714;0.47857;1" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="110.07277" cy="-86.113247" r="0" fill="#bae6fd"><animate attributeName="r" values="0;0;0.85;0.66;0.66" keyTimes="0;0.50714;0.53571;0.55714;1" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="173.04011" cy="-85.656299" r="0" fill="#bbf7d0"><animate attributeName="r" values="0;0;0.85;0.66;0.66" keyTimes="0;0.55714;0.58571;0.60714;1" dur="7s" repeatCount="indefinite"/></circle>
+      <circle cx="125.80595" cy="-57.117306" r="0" fill="#bbf7d0"><animate attributeName="r" values="0;0;0.85;0.66;0.66" keyTimes="0;0.63571;0.66429;0.68571;1" dur="7s" repeatCount="indefinite"/></circle>
+    </g>
+  </g>
+</svg>

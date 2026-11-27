@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="837" height="314"
+     viewBox="70.3 39.5 83.7 31.4">
+  <defs>
+    <radialGradient id="fundus" cx="0.45" cy="0.45" r="0.6">
+      <stop offset="0"   stop-color="#f2a65a"/>
+      <stop offset="0.7" stop-color="#d4622a"/>
+      <stop offset="1"   stop-color="#8f3415"/>
+    </radialGradient>
+    <radialGradient id="fundusL" href="#fundus" xlink:href="#fundus"
+       xmlns:xlink="http://www.w3.org/1999/xlink"
+       cx="41.9" cy="55.9" fx="41.9" fy="55.9" r="25.2"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.99997063,0,0,1,24.498867,-340.94706)"/>
+    <radialGradient id="fundusR" href="#fundus" xlink:href="#fundus"
+       xmlns:xlink="http://www.w3.org/1999/xlink"
+       cx="105.9" cy="55.9" fx="105.9" fy="55.9" r="25.2"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.99997063,0,0,1,22.498872,-340.94703)"/>
+
+    <linearGradient id="vesselStops">
+      <stop offset="0" stop-color="#af491f" stop-opacity="1"/>
+      <stop offset="1" stop-color="#af491f" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vessel1" href="#vesselStops" xlink:href="#vesselStops"
+       xmlns:xlink="http://www.w3.org/1999/xlink"
+       cx="54.183609" cy="148.99826" fx="54.183609" fy="148.99826" r="10.233403"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,0.33211551,0,99.513629)"/>
+    <radialGradient id="vessel2" href="#vesselStops" xlink:href="#vesselStops"
+       xmlns:xlink="http://www.w3.org/1999/xlink"
+       cx="54.183609" cy="148.99826" fx="54.183609" fy="148.99826" r="10.233403"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,0.33211551,0,99.513629)"/>
+    <radialGradient id="vessel3" href="#vesselStops" xlink:href="#vesselStops"
+       xmlns:xlink="http://www.w3.org/1999/xlink"
+       cx="52.179459" cy="168.39485" fx="52.179459" fy="168.39485" r="10.233403"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.99912367,0.04185562,-0.0279777,0.66784772,4.7570265,40.794051)"/>
+    <linearGradient id="patchStops">
+      <stop offset="0" stop-color="#f0a157" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f0a157" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="patch" href="#patchStops" xlink:href="#patchStops"
+       xmlns:xlink="http://www.w3.org/1999/xlink"
+       cx="148.1537" cy="274.66235" fx="148.1537" fy="274.66235" r="10.380338"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,0.91432875,0,23.530669)"/>
+  </defs>
+
+  <g id="eyes">
+    <g transform="matrix(0.74083322,0,0,0.74083322,35.245678,264.83007)">
+      <ellipse cx="68.497528" cy="-282.94705" rx="20.999384" ry="21"
+               fill="url(#fundusL)" transform="skewY(8.3891248e-4)"/>
+      <ellipse cx="77.497276" cy="-285.94705" rx="4.9998531" ry="5"
+               fill="#f7d39b" transform="skewY(8.3891248e-4)"/>
+    </g>
+    <g transform="matrix(0.74083322,0,0,0.74083322,41.637957,264.82937)">
+      <ellipse cx="130.49567" cy="-282.94702" rx="20.999384" ry="21"
+               fill="url(#fundusR)" transform="skewY(8.3891248e-4)"/>
+      <ellipse cx="121.49598" cy="-285.94702" rx="4.9998531" ry="5"
+               fill="#f7d39b" transform="skewY(8.3891248e-4)"/>
+    </g>
+  </g>
+
+  <g id="condition-row2" opacity="0" transform="translate(0,-34.39605)">
+    <animate attributeName="opacity" dur="20s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.1;0.25;0.35;0.5;1"
+             calcMode="spline"
+             keySplines="0 0 1 1; .42 0 .58 1; 0 0 1 1; .42 0 .58 1; 0 0 1 1"/>
+    <g transform="matrix(0.79374999,0,0,0.79374999,38.982044,-153.33093)"
+       fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="url(#vessel1)" transform="translate(0,162)"
+            d="m 63.417012,150.46473 -3.558921,-0.0155 a 5.713884,5.713884 26.043138 0 1 -4.467714,-2.18322 l -1.502894,-1.91238 a 6.702484,6.702484 31.235454 0 0 -4.033036,-2.4459 l -3.993217,-0.74976"/>
+      <path stroke="url(#vessel2)" transform="translate(11.107796,171.1947)"
+            d="m 57.545972,143.37899 -1.763388,5.73465 a 2.7578218,2.7578218 152.1301 0 1 -3.450036,1.82438 2.55226,2.55226 141.89578 0 0 -2.225045,1.74492 l -1.007078,1.20484"/>
+      <path stroke="url(#vessel3)" transform="translate(1.049793,140.4004)"
+            d="m 60.553941,161.05809 -4.136974,-6.89496 a 3.3136315,3.3136315 18.732431 0 0 -4.059707,-1.3767 l -1.198871,0.47398 a 2.7700833,2.7700833 20.716393 0 1 -3.486704,-1.31866 l -2.721478,-5.34216"/>
+    </g>
+    <path fill="url(#patch)"
+          transform="matrix(0.79374999,0,0,0.79374999,23.331558,-123.88689)"
+          d="m 142.80584,269.8687 0.0188,-0.60233 a 3.014678,3.014678 139.84854 0 1 3.42793,-2.89185 l 1.57765,0.21912 a 6.3456807,6.3456807 167.10857 0 0 4.39291,-1.00542 2.7217794,2.7217794 20.034114 0 1 4.03909,1.47283 l 0.55413,1.57712 a 27.858466,27.858466 76.15769 0 1 1.2815,5.20077 l 0.36822,2.51614 a 6.4469026,6.4469026 107.75259 0 1 -1.72825,5.39819 l -0.10614,0.11057 a 7.4464936,7.4464936 160.2985 0 1 -6.24913,2.2377 l -6.1005,-0.72378 a 7.0897302,7.0897302 23.840284 0 1 -3.808,-1.68273 l -1.62155,-1.40534 a 3.1273967,3.1273967 90.812516 0 1 0.0678,-4.78381 l 1.85324,-1.5163 a 5.5483507,5.5483507 116.25026 0 0 2.03222,-4.12088 z"/>
+  </g>
+
+  <g id="condition-row3" opacity="0" transform="translate(0,-69.32127)">
+    <animate attributeName="opacity" dur="20s" repeatCount="indefinite"
+             values="0;0;1;1;0;0" keyTimes="0;0.5;0.65;0.75;0.9;1"
+             calcMode="spline"
+             keySplines="0 0 1 1; .42 0 .58 1; 0 0 1 1; .42 0 .58 1; 0 0 1 1"/>
+    <g transform="matrix(0.79374999,0,0,0.79374999,15.995426,-63.485478)"
+       fill="#2b3142" stroke="#2b3142" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round">
+      <path transform="translate(0,152)"
+            d="m 77.436994,72.776 2.530621,-0.10122 0.101224,1.61959 -2.328171,-0.10122 -1.113473,1.41715 -0.101225,-1.01225 z"/>
+      <path transform="translate(0,122)"
+            d="m 90.8678,127.59763 1.417148,-1.72082 0.101224,1.61959 -2.328171,-0.10122 -1.113473,1.41715 -0.101225,-1.01225 z"/>
+    </g>
+    <g transform="matrix(1.5875,0,0,1.5875,-183.59683,-277.18054)" fill="#f7d39b">
+      <circle r="0.5" cx="208.5" cy="252.5"/>
+      <circle r="0.5" cx="207.28531" cy="251.74081"/>
+      <circle r="0.5" cx="205.76692" cy="256.59961"/>
+      <circle r="0.5" cx="207.1196" cy="257.20856"/>
+      <circle r="0.5" cx="207.95551" cy="256.48773"/>
+      <circle r="0.5" cx="207.5" cy="256.5"/>
+      <circle r="0.5" cx="205.94327" cy="257.4494"/>
+      <circle r="0.5" cx="205.5" cy="257.5"/>
+      <circle r="0.5" cx="204.43713" cy="256.53836"/>
+      <circle r="0.5" cx="208.7653" cy="256.13507"/>
+      <circle r="0.5" cx="209.5" cy="255.5"/>
+      <circle r="0.5" cx="209.5" cy="256.5"/>
+      <circle r="0.5" cx="209.14571" cy="257.69019"/>
+      <circle r="0.5" cx="208.5" cy="257.5"/>
+      <circle r="0.5" cx="208.5" cy="258.5"/>
+      <circle r="0.5" cx="204.53215" cy="253.53008"/>
+      <circle r="0.5" cx="205.51505" cy="253.69035"/>
+      <circle r="0.5" cx="206.05394" cy="253.3112"/>
+      <circle r="0.5" cx="205.44554" cy="253.0249"/>
+      <circle r="0.5" cx="205.01816" cy="254.06276"/>
+      <circle r="0.5" cx="205.73392" cy="255.0249"/>
+      <circle r="0.5" cx="206.62656" cy="254.34491"/>
+      <circle r="0.5" cx="204.26245" cy="254.94917"/>
+      <circle r="0.5" cx="203.37396" cy="253.66493"/>
+      <circle r="0.5" cx="204.37811" cy="252.41649"/>
+      <circle r="0.5" cx="203.69191" cy="252.23962"/>
+      <circle r="0.5" cx="206.52541" cy="252.56172"/>
+      <circle r="0.5" cx="205.19295" cy="251.52386"/>
+      <circle r="0.5" cx="205.05394" cy="251.3112"/>
+      <circle r="0.5" cx="206.02023" cy="251.38278"/>
+      <circle r="0.5" cx="208.05394" cy="254.3112"/>
+      <circle r="0.5" cx="208.05394" cy="255.3112"/>
+      <circle r="0.5" cx="207.08765" cy="255.52594"/>
+      <circle r="0.5" cx="207.34024" cy="253.19969"/>
+    </g>
+  </g>
+</svg>
