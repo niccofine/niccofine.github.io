@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 425" width="680" height="425">
+  <defs>
+    <pattern id="mar" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#9c9c9c"/>
+      <circle cx="1.5" cy="1.5" r="0.8" fill="#c4c4c4"/>
+      <circle cx="4.5" cy="4" r="0.7" fill="#7c7c7c"/>
+    </pattern>
+  </defs>
+  <path d="M40,200 C38,120 80,82 150,74 C200,70 245,62 280,40 C305,26 375,26 400,40 C435,62 480,70 530,74 C600,82 642,120 640,200 C640,290 625,360 600,385 C570,405 450,410 380,402 C362,401 350,404 340,390 C330,404 318,401 300,402 C230,410 110,405 80,385 C55,360 40,290 40,200 Z" fill="#2e2e2e" stroke="#8a8a8a" stroke-width="2"/>
+  <path d="M40,200 C38,120 80,82 150,74 C200,70 245,62 280,40 C305,26 375,26 400,40 C435,62 480,70 530,74 C600,82 642,120 640,200 C640,290 625,360 600,385 C570,405 450,410 380,402 C362,401 350,404 340,390 C330,404 318,401 300,402 C230,410 110,405 80,385 C55,360 40,290 40,200 Z" fill="none" stroke="#4a4a4a" stroke-width="1" transform="translate(340,225) scale(0.965) translate(-340,-225)"/>
+  <g id="L">
+    <path d="M62,332 C72,292 150,272 258,287 C318,296 340,322 333,348 C324,374 290,384 230,384 C150,384 82,375 66,356 Z" fill="#6b6b6b" stroke="#a0a0a0" stroke-width="1.5"/>
+    <path d="M52,205 C55,142 90,106 130,100 C172,98 192,130 188,172 C183,218 160,252 130,270 C100,286 60,272 53,240 Z" fill="#6b6b6b" stroke="#a0a0a0" stroke-width="1.5"/>
+    <ellipse cx="122" cy="102" rx="36" ry="13" transform="rotate(-18 122 102)" fill="#6b6b6b" stroke="#a0a0a0" stroke-width="1.5"/>
+    <ellipse cx="168" cy="158" rx="17" ry="36" transform="rotate(22 168 158)" fill="#6b6b6b" stroke="#a0a0a0" stroke-width="1.5"/>
+    <ellipse cx="76" cy="188" rx="18" ry="42" transform="rotate(14 76 188)" fill="#6b6b6b" stroke="#a0a0a0" stroke-width="1.5"/>
+    <path d="M100,128 L120,200 M146,118 L150,186" stroke="#a0a0a0" stroke-width="1.2" fill="none"/>
+    <path d="M100,215 C100,190 125,185 150,190 C175,195 185,215 180,245 C176,270 150,280 125,275 C100,270 98,240 100,215 Z" fill="url(#mar)" stroke="#f2f2f2" stroke-width="8"/>
+    <path d="M200,132 C240,120 300,150 304,200 C305,250 290,290 260,300 C230,305 195,290 180,265 C166,240 170,170 200,132 Z" fill="#6b6b6b" stroke="#a0a0a0" stroke-width="1.5"/>
+    <path d="M212,150 C240,170 262,196 270,232" stroke="#a0a0a0" stroke-width="1.2" fill="none"/>
+    <path d="M215,240 C220,225 255,225 262,235 C268,250 258,285 245,292 C235,297 220,285 214,270 Z" fill="url(#mar)" stroke="#f2f2f2" stroke-width="6"/>
+    <path d="M215,115 C245,95 290,95 315,110 L306,125 C280,115 246,118 222,130 Z" fill="#6b6b6b" stroke="#a0a0a0" stroke-width="1.2"/>
+    <path d="M226,136 C252,121 285,119 300,130 L294,141 C270,136 250,141 233,151 Z" fill="#6b6b6b" stroke="#a0a0a0" stroke-width="1.2"/>
+    <path d="M282,84 C250,110 222,140 205,176" stroke="#8a8a8a" stroke-width="1" fill="none"/>
+    <ellipse cx="310" cy="143" rx="24" ry="15" transform="rotate(35 310 143)" fill="url(#mar)" stroke="#f2f2f2" stroke-width="5"/>
+    <circle cx="290" cy="70" r="10" fill="#6b6b6b" stroke="#b0b0b0" stroke-width="1.5"/>
+    <circle cx="287" cy="68" r="2" fill="#3a3a3a"/>
+    <circle cx="293" cy="73" r="2" fill="#3a3a3a"/>
+    <g fill="#555" stroke="#9a9a9a" stroke-width="1">
+      <circle cx="232" cy="92" r="3"/>
+      <circle cx="246" cy="101" r="3"/>
+      <circle cx="224" cy="116" r="2.5"/>
+      <circle cx="257" cy="166" r="2.5"/>
+      <circle cx="248" cy="176" r="2.5"/>
+      <circle cx="204" cy="290" r="3"/>
+      <circle cx="216" cy="300" r="2.5"/>
+      <circle cx="196" cy="303" r="2.5"/>
+      <circle cx="282" cy="292" r="2.5"/>
+    </g>
+  </g>
+  <use href="#L" transform="translate(680,0) scale(-1,1)"/>
+  <rect x="334" y="52" width="10" height="50" rx="5" fill="#7a7a7a" stroke="#b0b0b0" stroke-width="1.2"/>
+  <rect x="336" y="98" width="8" height="30" rx="3" fill="#7a7a7a" stroke="#b0b0b0" stroke-width="1"/>
+  <rect x="283" y="152" width="114" height="160" rx="46" fill="#6b6b6b" stroke="#a0a0a0" stroke-width="1.5"/>
+  <rect x="291" y="160" width="98" height="144" rx="40" fill="#3a3a3a" stroke="#8a8a8a" stroke-width="1"/>
+  <circle cx="340" cy="203" r="34" fill="#6e6e6e" stroke="#a8a8a8" stroke-width="1.5"/>
+  <path d="M340,203 L340,174 M340,203 L362,183 M340,203 L369,205 M340,203 L360,226 M340,203 L338,232 M340,203 L318,224 M340,203 L311,201 M340,203 L319,181" stroke="#8c8c8c" stroke-width="1"/>
+  <circle cx="340" cy="203" r="3" fill="#3a3a3a"/>
+  <ellipse cx="340" cy="268" rx="38" ry="28" fill="#5c5c5c" stroke="#a8a8a8" stroke-width="1.5"/>
+  <ellipse cx="340" cy="268" rx="26" ry="18" fill="#7a7a7a"/>
+  <path d="M340,256 L344,264 L354,262 L346,269 L352,278 L341,273 L333,280 L334,270 L325,266 L335,264 Z" fill="#2a2a2a"/>
+  <path d="M314,257 C315,250 322,247 328,249 C332,245 340,246 344,249 C350,248 352,253 349,257 C346,259 345,261 347,263 C351,266 350,272 346,275 C341,279 333,278 328,276 C322,278 314,273 314,267 C312,263 313,260 314,257 Z" fill="#7a4848" stroke="#a36a6a" stroke-width="1.2"/>
+  <g fill="#5e3636">
+    <circle cx="325" cy="256" r="1.6"/>
+    <circle cx="336" cy="262" r="2"/>
+    <circle cx="330" cy="270" r="1.5"/>
+    <circle cx="343" cy="255" r="1.4"/>
+    <circle cx="340" cy="271" r="1.6"/>
+    <circle cx="320" cy="264" r="1.3"/>
+  </g>
+  <path d="M340,312 L340,336" stroke="#a0a0a0" stroke-width="1.5"/>
+  <circle cx="340" cy="345" r="9" fill="#bdbdbd" stroke="#e8e8e8" stroke-width="2"/>
+  <circle cx="340" cy="345" r="3.5" fill="#666"/>
+  <path d="M312,258 C313,248 324,244 333,247 C340,244 350,246 353,252 C354,257 348,258 345,260 C350,263 352,268 349,273 C345,279 334,280 327,277 C319,276 311,270 311,264 C310,261 311,259 312,258 Z" fill="#8b5cf6" fill-opacity="0" stroke="#c4b5fd" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">
+    <animate attributeName="stroke-dashoffset" values="100;100;0;0" keyTimes="0;0.13;0.47;1" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0;0;0.85;0.85;0" keyTimes="0;0.47;0.63;0.92;1" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="1;1;0" keyTimes="0;0.92;1" dur="6s" repeatCount="indefinite"/>
+  </path>
+</svg>

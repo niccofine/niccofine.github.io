@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 58 430 442" width="430" height="442" font-family="sans-serif">
+<defs>
+<style>
+.rv{animation:rv 14s linear infinite}
+.cyc{animation:fade 14s ease infinite}
+.mk{transform-box:fill-box;transform-origin:center;animation:mk 14s ease-out infinite}
+.tk{transform-box:fill-box;transform-origin:50% 0;animation:tk 14s linear infinite}
+.dt{transform-box:fill-box;transform-origin:center;animation:dt 14s ease-out infinite}
+.tt{transform-box:fill-box;transform-origin:50% 100%;animation:tt 14s ease-out infinite}
+.pop{animation:pop 14s cubic-bezier(.3,.7,.4,1) infinite}
+.zz{transform-box:fill-box;transform-origin:center;animation:zz 14s ease-out infinite}
+.wl{animation:bl 1s ease-in-out infinite}
+.wr{animation:bl 1s ease-in-out -.5s infinite}
+.sl{stroke-dasharray:23;stroke-dashoffset:23;animation:sl 14s ease-in-out infinite}
+@keyframes rv{0%,2.14%{transform:translateX(0)}30.71%,100%{transform:translateX(305px)}}
+@keyframes fade{0%,89.3%{opacity:1}95%,100%{opacity:0}}
+@keyframes mk{0%,20.4%{transform:scale(0)}22.3%{transform:scale(1.25)}23.6%,100%{transform:scale(1)}}
+@keyframes tk{0%,23.6%{transform:scaleY(0)}26.4%,100%{transform:scaleY(1)}}
+@keyframes dt{0%,24%{transform:scale(0)}25.4%{transform:scale(1.3)}26.2%,100%{transform:scale(1)}}
+@keyframes tt{0%,24.3%{opacity:0;transform:scale(.7)}26.4%{opacity:1;transform:scale(1.04)}27.2%,100%{opacity:1;transform:scale(1)}}
+@keyframes pop{0%,34.29%{opacity:0;transform:scale(.7)}36.43%{opacity:1;transform:scale(1.05)}37.86%,100%{opacity:1;transform:scale(1)}}
+@keyframes zz{0%,42.86%{transform:scale(0)}46%{transform:scale(1.15)}47.14%,100%{transform:scale(1)}}
+@keyframes sl{0%,42.86%{stroke-dashoffset:23}47.14%,100%{stroke-dashoffset:0}}
+@keyframes bl{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+</style>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+<feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000" flood-opacity=".18"/>
+</filter>
+<filter id="psh" x="-10%" y="-20%" width="120%" height="150%">
+<feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity=".2"/>
+</filter>
+<clipPath id="reveal">
+<rect class="rv" x="-270" y="100" width="305" height="240"/>
+</clipPath>
+<clipPath id="low">
+<rect x="-4" y="0" width="438" height="122">
+<animate attributeName="height" values="122;122;292;292" keyTimes="0;0.3786;0.4286;1" calcMode="spline" keySplines="0 0 1 1;.3 0 .2 1;0 0 1 1" dur="14s" repeatCount="indefinite"/>
+</rect>
+</clipPath>
+<path id="bell" d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+</defs>
+
+<g transform="translate(14,70)">
+<rect x="8" y="6" width="390" height="406" rx="6" fill="#fff" filter="url(#sh)"/>
+<text x="37" y="53" font-size="20" fill="#212121">Blood pressure</text>
+<text x="37" y="78" font-size="14" fill="#666">in mmHg</text>
+<path d="M342 46l7-6.5v13zM354 39.5l7 6.5-7 6.5z" fill="#212121"/>
+
+<g stroke="#e6e6e6" stroke-width="1">
+<line x1="35" y1="118" x2="330" y2="118"/>
+<line x1="35" y1="170" x2="330" y2="170"/>
+<line x1="35" y1="221" x2="330" y2="221"/>
+<line x1="35" y1="272" x2="330" y2="272"/>
+</g>
+<line x1="35" y1="323" x2="330" y2="323" stroke="#d0d0d0" stroke-width="1"/>
+
+<g font-size="14" fill="#444">
+<text x="341" y="123">170</text>
+<text x="341" y="175">130</text>
+<text x="341" y="226">90</text>
+<text x="341" y="277">50</text>
+<text x="341" y="328">10</text>
+</g>
+<g font-size="14" fill="#444" text-anchor="middle">
+<text x="62" y="345">06</text>
+<text x="113" y="345">08</text>
+<text x="163" y="345">10</text>
+<text x="213" y="345">12</text>
+<text x="263" y="345">14</text>
+<text x="313" y="345">16</text>
+</g>
+
+<g class="cyc">
+<g clip-path="url(#reveal)" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<polyline stroke="#e8610a" points="45,220 53,225 62,218 78,204 90,203 102,203 113,177 122,168 135,162 148,188 160,158 172,163 185,161 195,159 207,170 220,152 231,142 243,149 254,157 267,154 278,150 290,160 302,185 314,207 323,207 334,217"/>
+<polyline stroke="#6a1be0" points="45,240 53,242 64,235 77,244 88,239 100,236 112,241 124,224 136,223 147,208 160,217 172,214 185,215 196,208 207,216 219,218 230,206 240,225 250,222 265,218 280,227 292,233 304,234 314,238 323,242 334,240"/>
+<polyline stroke="#26a69a" points="45,278 53,283 65,269 78,287 90,276 101,269 113,281 124,245 136,247 147,225 160,243 172,237 184,239 196,225 207,240 219,246 230,229 241,250 253,245 265,239 278,252 290,264 301,266 314,272 323,282 334,279"/>
+</g>
+
+<line class="tk" x1="230" y1="214" x2="230" y2="322" stroke="#a8a8a8" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle class="dt" cx="230" cy="229" r="4.5" fill="#26a69a"/>
+<g class="mk">
+<circle cx="230" cy="206" r="14" fill="#6a1be0" opacity=".3"/>
+<circle cx="230" cy="206" r="7.5" fill="#fff" stroke="#6a1be0" stroke-width="3"/>
+</g>
+<g class="tt">
+<rect x="192" y="118" width="78" height="64" rx="6" fill="#fff" filter="url(#sh)"/>
+<text x="231" y="143" font-size="22" fill="#212121" text-anchor="middle">102</text>
+<text x="231" y="155" font-size="9" fill="#444" text-anchor="middle">mmHg</text>
+<text x="231" y="174" font-size="14" fill="#444" text-anchor="middle">at 12:45</text>
+</g>
+</g>
+
+<g font-size="14" fill="#444">
+<line x1="35" y1="377" x2="49" y2="377" stroke="#e8610a" stroke-width="2.5"/>
+<text x="57" y="382">Maximum</text>
+<line x1="150" y1="377" x2="164" y2="377" stroke="#6a1be0" stroke-width="2.5"/>
+<text x="172" y="382">Median</text>
+<line x1="252" y1="377" x2="266" y2="377" stroke="#26a69a" stroke-width="2.5"/>
+<text x="274" y="382">Minimum</text>
+</g>
+</g>
+
+<g class="cyc">
+<g transform="translate(217,221) scale(0.82)">
+<g class="pop">
+<g transform="translate(-215,-62)">
+<rect width="430" height="124" rx="12" fill="#ffdcdc" stroke="#b71c1c" stroke-width="2" filter="url(#psh)">
+<animate attributeName="height" values="124;124;290;290" keyTimes="0;0.3786;0.4286;1" calcMode="spline" keySplines="0 0 1 1;.3 0 .2 1;0 0 1 1" dur="14s" repeatCount="indefinite"/>
+</rect>
+<text x="26" y="49" font-size="16" font-weight="500" fill="#b71c1c">High pressure</text>
+<text x="26" y="75" font-size="16" font-weight="500" fill="#5f5f5f">01 January 2023 - 12:45</text>
+<text x="26" y="100" font-size="16" font-style="italic" fill="#5f5f5f">102 mmHg</text>
+<g clip-path="url(#low)">
+<line x1="0" y1="124" x2="430" y2="124" stroke="#e88a8a" stroke-width="1.5"/>
+<g fill="#424242">
+<g transform="translate(24,148)">
+<use href="#bell"/>
+<path class="zz" d="M9.8 9h4.4v1.1l-2.9 3.7h2.9V15H9.8v-1.1l2.9-3.7H9.8z"/>
+</g>
+<g transform="translate(24,196)">
+<use href="#bell"/>
+<path class="wl" d="M7.58 4.08L6.15 2.65C3.75 4.48 2.17 7.3 2.03 10.5h2c.15-2.65 1.51-4.97 3.55-6.42z"/>
+<path class="wr" d="M19.97 10.5h2c-.15-3.2-1.73-6.02-4.12-7.85l-1.42 1.43c2.02 1.45 3.39 3.77 3.54 6.42z"/>
+</g>
+<g transform="translate(24,240)">
+<use href="#bell"/>
+<path class="sl" d="M4.6 4L20.6 20" fill="none" stroke="#ffdcdc" stroke-width="4.4"/>
+<path class="sl" d="M4.6 4L20.6 20" fill="none" stroke="#424242" stroke-width="2"/>
+</g>
+</g>
+<g font-size="18" fill="#424242">
+<text x="66" y="166">Low severity</text>
+<text x="66" y="214">Medium-high severity</text>
+<text x="66" y="258">False alarm</text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

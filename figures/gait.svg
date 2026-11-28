@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <rect width="0" height="0">
+    <animate id="stand" attributeName="x" from="0" to="0" begin="0s;run.end" dur="1.5s"/>
+    <animate id="walk"  attributeName="x" from="0" to="0" begin="stand.end" dur="3.6s"/>
+    <animate id="run"   attributeName="x" from="0" to="0" begin="walk.end"  dur="3.5s"/>
+  </rect>
+
+  <defs>
+    <linearGradient id="gQ"><stop offset="0" stop-color="#f4a7c0" stop-opacity="0.55">
+      <animate attributeName="stop-opacity" values="0.55;0.9;0.9" keyTimes="0;0.2;1" dur="3.6s" begin="walk.begin"/>
+      <animate attributeName="stop-color" values="#f4a7c0;#c23d72;#c23d72;#f4a7c0" keyTimes="0;0.15;0.85;1" dur="3.5s" begin="run.begin"/>
+      <animate attributeName="stop-opacity" values="0.9;1;1;0.55" keyTimes="0;0.15;0.85;1" dur="3.5s" begin="run.begin"/>
+    </stop></linearGradient>
+    <linearGradient id="gH"><stop offset="0" stop-color="#a9dba3" stop-opacity="0.55">
+      <animate attributeName="stop-opacity" values="0.55;0.9;0.9" keyTimes="0;0.2;1" dur="3.6s" begin="walk.begin"/>
+      <animate attributeName="stop-color" values="#a9dba3;#3f8f3a;#3f8f3a;#a9dba3" keyTimes="0;0.15;0.85;1" dur="3.5s" begin="run.begin"/>
+      <animate attributeName="stop-opacity" values="0.9;1;1;0.55" keyTimes="0;0.15;0.85;1" dur="3.5s" begin="run.begin"/>
+    </stop></linearGradient>
+    <linearGradient id="gT"><stop offset="0" stop-color="#96d3cf" stop-opacity="0.55">
+      <animate attributeName="stop-opacity" values="0.55;0.9;0.9" keyTimes="0;0.2;1" dur="3.6s" begin="walk.begin"/>
+      <animate attributeName="stop-color" values="#96d3cf;#2a8a84;#2a8a84;#96d3cf" keyTimes="0;0.15;0.85;1" dur="3.5s" begin="run.begin"/>
+      <animate attributeName="stop-opacity" values="0.9;1;1;0.55" keyTimes="0;0.15;0.85;1" dur="3.5s" begin="run.begin"/>
+    </stop></linearGradient>
+    <linearGradient id="gC"><stop offset="0" stop-color="#f8c69a" stop-opacity="0.55">
+      <animate attributeName="stop-opacity" values="0.55;0.9;0.9" keyTimes="0;0.2;1" dur="3.6s" begin="walk.begin"/>
+      <animate attributeName="stop-color" values="#f8c69a;#cf6d24;#cf6d24;#f8c69a" keyTimes="0;0.15;0.85;1" dur="3.5s" begin="run.begin"/>
+      <animate attributeName="stop-opacity" values="0.9;1;1;0.55" keyTimes="0;0.15;0.85;1" dur="3.5s" begin="run.begin"/>
+    </stop></linearGradient>
+    <linearGradient id="gG"><stop offset="0" stop-color="#c7bdf0" stop-opacity="0.55">
+      <animate attributeName="stop-opacity" values="0.55;0.9;0.9" keyTimes="0;0.2;1" dur="3.6s" begin="walk.begin"/>
+      <animate attributeName="stop-color" values="#c7bdf0;#6a55c4;#6a55c4;#c7bdf0" keyTimes="0;0.15;0.85;1" dur="3.5s" begin="run.begin"/>
+      <animate attributeName="stop-opacity" values="0.9;1;1;0.55" keyTimes="0;0.15;0.85;1" dur="3.5s" begin="run.begin"/>
+    </stop></linearGradient>
+  </defs>
+
+  <g transform="translate(-3.3 0)" stroke="none">
+    <g>
+      <animateTransform attributeName="transform" type="translate"
+        values="0 0.6;0 0;0 0.6" dur="0.6s" begin="walk.begin" repeatCount="6"/>
+      <animateTransform attributeName="transform" type="translate"
+        values="0 0;0 0.6;0 0" dur="0.35s" begin="run.begin" repeatCount="10"/>
+
+      <g>
+        <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.1;0.3;0.5;0.65;1"
+          values="15 10.5 13;20 10.5 13;-10 10.5 13;-25 10.5 13;-15 10.5 13;15 10.5 13"
+          dur="1.2s" begin="walk.begin" repeatCount="3"/>
+        <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.1;0.3;0.5;0.65;1"
+          values="25 10.5 13;30 10.5 13;-15 10.5 13;-40 10.5 13;-20 10.5 13;25 10.5 13"
+          dur="0.7s" begin="run.begin" repeatCount="5"/>
+        <path fill="#9e9e9e" d="M9.2,13.2C9.1,15 9.4,16.8 9.6,18.2L11.4,18.2C11.6,16.6 11.9,14.8 11.8,13.2Z"/>
+        <path fill="#3d3d3d" d="M9.1,12.6L11.9,12.6L11.85,14.8L9.2,14.8Z"/>
+        <g opacity="0.65">
+          <ellipse fill="url(#gG)" cx="9.6" cy="13.6" rx="0.75" ry="1.1"/>
+          <path fill="url(#gQ)" d="M11.6,14.9C11.7,15.8 11.5,17 11.15,17.8C10.7,17 10.6,15.8 10.9,14.9Z"/>
+          <path fill="url(#gH)" d="M9.3,14.9C10.1,15.5 10.3,16.8 9.9,17.8C9.6,17.1 9.35,16 9.3,14.9Z"/>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.1;0.3;0.5;0.65;1"
+            values="5 10.5 18;35 10.5 18;45 10.5 18;0 10.5 18;12 10.5 18;5 10.5 18"
+            dur="1.2s" begin="walk.begin" repeatCount="3"/>
+          <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.1;0.3;0.5;0.65;1"
+            values="15 10.5 18;70 10.5 18;100 10.5 18;15 10.5 18;25 10.5 18;15 10.5 18"
+            dur="0.7s" begin="run.begin" repeatCount="5"/>
+          <circle fill="#9e9e9e" cx="10.5" cy="18.1" r="0.9"/>
+          <path fill="#9e9e9e" d="M9.65,18C8.9,19 9,20.6 9.95,22.5L10.95,22.5C11.05,21 11.4,19.4 11.35,18Z"/>
+          <g opacity="0.65">
+            <path fill="url(#gC)" d="M9.7,18.4C9,19.2 9.1,20.4 9.9,21.3C10.15,20.3 10.2,19.2 9.7,18.4Z"/>
+            <path fill="url(#gT)" d="M11.15,18.6C11.25,19.6 11.05,20.8 10.85,21.6C10.6,20.8 10.65,19.5 11.15,18.6Z"/>
+          </g>
+          <path fill="#2f2f2f" d="M9.8,22.2L11,22.15C11.8,22.3 12.5,22.6 12.7,23.1L12.7,23.35L9.6,23.35C9.5,22.9 9.6,22.5 9.8,22.2Z"/>
+          <rect fill="#a8a8a8" x="9.6" y="23.3" width="3.1" height="0.45" rx="0.2"/>
+        </g>
+      </g>
+
+      <g transform="rotate(-12 10.5 13)">
+        <animateTransform attributeName="transform" type="rotate"
+          values="0 10.5 13;0 10.5 13" dur="3.6s" begin="walk.begin"/>
+        <animateTransform attributeName="transform" type="rotate"
+          values="8 10.5 13;8 10.5 13" dur="3.5s" begin="run.begin"/>
+
+        <g transform="rotate(17 11.8 7.2)">
+          <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.1;0.3;0.5;0.65;1"
+            values="-15 11.8 7.2;-18 11.8 7.2;5 11.8 7.2;20 11.8 7.2;12 11.8 7.2;-15 11.8 7.2"
+            dur="1.2s" begin="walk.begin" repeatCount="3"/>
+          <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.1;0.3;0.5;0.65;1"
+            values="-35 11.8 7.2;-40 11.8 7.2;10 11.8 7.2;40 11.8 7.2;25 11.8 7.2;-35 11.8 7.2"
+            dur="0.7s" begin="run.begin" repeatCount="5"/>
+          <rect fill="#9e9e9e" x="11.25" y="7.4" width="1.1" height="4" rx="0.55"/>
+          <circle fill="#9e9e9e" cx="11.8" cy="11" r="0.55"/>
+          <rect fill="#626262" x="10.85" y="6.5" width="1.9" height="2.5" rx="0.9"/>
+          <g transform="rotate(-10 11.8 11)">
+            <animateTransform attributeName="transform" type="rotate"
+              values="-30 11.8 11;-30 11.8 11" dur="3.6s" begin="walk.begin"/>
+            <animateTransform attributeName="transform" type="rotate"
+              values="-85 11.8 11;-85 11.8 11" dur="3.5s" begin="run.begin"/>
+            <rect fill="#9e9e9e" x="11.3" y="10.7" width="1" height="3.5" rx="0.5"/>
+            <ellipse fill="#9e9e9e" cx="11.8" cy="14.5" rx="0.6" ry="0.75"/>
+          </g>
+        </g>
+
+        <g transform="rotate(12.2 10.5 13)">
+          <rect fill="#c4c4c4" x="10" y="4.8" width="1.1" height="2.2" rx="0.4"/>
+          <rect fill="#7a7a7a" x="8.9" y="6.6" width="3.3" height="5.6" rx="1.4"/>
+          <rect fill="#4d4d4d" x="8.95" y="11.4" width="3.2" height="2.4" rx="1"/>
+        </g>
+
+        <circle fill="#c4c4c4" cx="12.55" cy="4" r="1.75"/>
+        <circle fill="#c4c4c4" cx="14.25" cy="4.2" r="0.3"/>
+        <circle fill="#ababab" cx="12.3" cy="4.25" r="0.35"/>
+      </g>
+
+      <g>
+        <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.15;0.5;0.6;0.8;1"
+          values="-25 10.5 13;-15 10.5 13;15 10.5 13;20 10.5 13;-10 10.5 13;-25 10.5 13"
+          dur="1.2s" begin="walk.begin" repeatCount="3"/>
+        <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.15;0.5;0.6;0.8;1"
+          values="-40 10.5 13;-20 10.5 13;25 10.5 13;30 10.5 13;-15 10.5 13;-40 10.5 13"
+          dur="0.7s" begin="run.begin" repeatCount="5"/>
+        <path fill="#c4c4c4" d="M9.2,13.2C9.1,15 9.4,16.8 9.6,18.2L11.4,18.2C11.6,16.6 11.9,14.8 11.8,13.2Z"/>
+        <path fill="#4d4d4d" d="M9.1,12.6L11.9,12.6L11.85,14.8L9.2,14.8Z"/>
+        <ellipse fill="url(#gG)" cx="9.6" cy="13.6" rx="0.75" ry="1.1"/>
+        <path fill="url(#gQ)" d="M11.6,14.9C11.7,15.8 11.5,17 11.15,17.8C10.7,17 10.6,15.8 10.9,14.9Z"/>
+        <path fill="url(#gH)" d="M9.3,14.9C10.1,15.5 10.3,16.8 9.9,17.8C9.6,17.1 9.35,16 9.3,14.9Z"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.15;0.5;0.6;0.8;1"
+            values="0 10.5 18;12 10.5 18;5 10.5 18;35 10.5 18;45 10.5 18;0 10.5 18"
+            dur="1.2s" begin="walk.begin" repeatCount="3"/>
+          <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.15;0.5;0.6;0.8;1"
+            values="15 10.5 18;25 10.5 18;15 10.5 18;70 10.5 18;100 10.5 18;15 10.5 18"
+            dur="0.7s" begin="run.begin" repeatCount="5"/>
+          <circle fill="#c4c4c4" cx="10.5" cy="18.1" r="0.9"/>
+          <path fill="#c4c4c4" d="M9.65,18C8.9,19 9,20.6 9.95,22.5L10.95,22.5C11.05,21 11.4,19.4 11.35,18Z"/>
+          <path fill="url(#gC)" d="M9.7,18.4C9,19.2 9.1,20.4 9.9,21.3C10.15,20.3 10.2,19.2 9.7,18.4Z"/>
+          <path fill="url(#gT)" d="M11.15,18.6C11.25,19.6 11.05,20.8 10.85,21.6C10.6,20.8 10.65,19.5 11.15,18.6Z"/>
+          <path fill="#3a3a3a" d="M9.8,22.2L11,22.15C11.8,22.3 12.5,22.6 12.7,23.1L12.7,23.35L9.6,23.35C9.5,22.9 9.6,22.5 9.8,22.2Z"/>
+          <rect fill="#dcdcdc" x="9.6" y="23.3" width="3.1" height="0.45" rx="0.2"/>
+        </g>
+      </g>
+
+      <g transform="rotate(-12 10.5 13)">
+        <animateTransform attributeName="transform" type="rotate"
+          values="0 10.5 13;0 10.5 13" dur="3.6s" begin="walk.begin"/>
+        <animateTransform attributeName="transform" type="rotate"
+          values="8 10.5 13;8 10.5 13" dur="3.5s" begin="run.begin"/>
+        <g transform="rotate(7 11.8 7.2)">
+          <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.15;0.5;0.6;0.8;1"
+            values="20 11.8 7.2;12 11.8 7.2;-15 11.8 7.2;-18 11.8 7.2;5 11.8 7.2;20 11.8 7.2"
+            dur="1.2s" begin="walk.begin" repeatCount="3"/>
+          <animateTransform attributeName="transform" type="rotate" keyTimes="0;0.15;0.5;0.6;0.8;1"
+            values="40 11.8 7.2;25 11.8 7.2;-35 11.8 7.2;-40 11.8 7.2;10 11.8 7.2;40 11.8 7.2"
+            dur="0.7s" begin="run.begin" repeatCount="5"/>
+          <rect fill="#c4c4c4" x="11.25" y="7.4" width="1.1" height="4" rx="0.55"/>
+          <circle fill="#c4c4c4" cx="11.8" cy="11" r="0.55"/>
+          <rect fill="#8a8a8a" x="10.85" y="6.5" width="1.9" height="2.5" rx="0.9"/>
+          <g transform="rotate(-10 11.8 11)">
+            <animateTransform attributeName="transform" type="rotate"
+              values="-30 11.8 11;-30 11.8 11" dur="3.6s" begin="walk.begin"/>
+            <animateTransform attributeName="transform" type="rotate"
+              values="-85 11.8 11;-85 11.8 11" dur="3.5s" begin="run.begin"/>
+            <rect fill="#c4c4c4" x="11.3" y="10.7" width="1" height="3.5" rx="0.5"/>
+            <ellipse fill="#c4c4c4" cx="11.8" cy="14.5" rx="0.6" ry="0.75"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <g stroke="none">
+    <path fill="url(#gQ)" d="M14.4,19.9C14.5,20.2 15.1,20.26 15.1,20.5C15.1,20.66 14.5,20.7 14.4,20.9Z">
+      <animate attributeName="d" dur="3.6s" begin="walk.begin" keyTimes="0;0.2;1"
+        values="M14.4,19.9C14.5,20.2 15.1,20.26 15.1,20.5C15.1,20.66 14.5,20.7 14.4,20.9Z;M14.4,13.5C14.58,15.25 15.6,15.6 15.6,17C15.6,18.52 14.58,18.9 14.4,20.8Z;M14.4,13.5C14.58,15.25 15.6,15.6 15.6,17C15.6,18.52 14.58,18.9 14.4,20.8Z"/>
+      <animate attributeName="d" dur="3.5s" begin="run.begin" keyTimes="0;0.15;0.85;1"
+        values="M14.4,13.5C14.58,15.25 15.6,15.6 15.6,17C15.6,18.52 14.58,18.9 14.4,20.8Z;M14.4,4.5C14.64,7.25 16,7.8 16,10C16,14 14.64,15 14.4,20Z;M14.4,4.5C14.64,7.25 16,7.8 16,10C16,14 14.64,15 14.4,20Z;M14.4,19.9C14.5,20.2 15.1,20.26 15.1,20.5C15.1,20.66 14.5,20.7 14.4,20.9Z"/>
+    </path>
+
+    <path fill="url(#gH)" d="M16.25,19.9C16.35,20.2 16.95,20.26 16.95,20.5C16.95,20.66 16.35,20.7 16.25,20.9Z">
+      <animate attributeName="d" dur="3.6s" begin="walk.begin" keyTimes="0;0.2;1"
+        values="M16.25,19.9C16.35,20.2 16.95,20.26 16.95,20.5C16.95,20.66 16.35,20.7 16.25,20.9Z;M16.25,14.5C16.42,16.15 17.35,16.48 17.35,17.8C17.35,19 16.42,19.3 16.25,20.8Z;M16.25,14.5C16.42,16.15 17.35,16.48 17.35,17.8C17.35,19 16.42,19.3 16.25,20.8Z"/>
+      <animate attributeName="d" dur="3.5s" begin="run.begin" keyTimes="0;0.15;0.85;1"
+        values="M16.25,14.5C16.42,16.15 17.35,16.48 17.35,17.8C17.35,19 16.42,19.3 16.25,20.8Z;M16.25,7C16.46,9.75 17.65,10.3 17.65,12.5C17.65,15.58 16.46,16.35 16.25,20.2Z;M16.25,7C16.46,9.75 17.65,10.3 17.65,12.5C17.65,15.58 16.46,16.35 16.25,20.2Z;M16.25,19.9C16.35,20.2 16.95,20.26 16.95,20.5C16.95,20.66 16.35,20.7 16.25,20.9Z"/>
+    </path>
+
+    <path fill="url(#gT)" d="M18.1,19.9C18.2,20.2 18.8,20.26 18.8,20.5C18.8,20.66 18.2,20.7 18.1,20.9Z">
+      <animate attributeName="d" dur="3.6s" begin="walk.begin" keyTimes="0;0.2;1"
+        values="M18.1,19.9C18.2,20.2 18.8,20.26 18.8,20.5C18.8,20.66 18.2,20.7 18.1,20.9Z;M18.1,13C18.27,15.15 19.2,15.58 19.2,17.3C19.2,18.7 18.27,19.05 18.1,20.8Z;M18.1,13C18.27,15.15 19.2,15.58 19.2,17.3C19.2,18.7 18.27,19.05 18.1,20.8Z"/>
+      <animate attributeName="d" dur="3.5s" begin="run.begin" keyTimes="0;0.15;0.85;1"
+        values="M18.1,13C18.27,15.15 19.2,15.58 19.2,17.3C19.2,18.7 18.27,19.05 18.1,20.8Z;M18.1,9C18.28,11.75 19.3,12.3 19.3,14.5C19.3,16.86 18.28,17.45 18.1,20.4Z;M18.1,9C18.28,11.75 19.3,12.3 19.3,14.5C19.3,16.86 18.28,17.45 18.1,20.4Z;M18.1,19.9C18.2,20.2 18.8,20.26 18.8,20.5C18.8,20.66 18.2,20.7 18.1,20.9Z"/>
+    </path>
+
+    <path fill="url(#gC)" d="M19.95,19.9C20.05,20.2 20.65,20.26 20.65,20.5C20.65,20.66 20.05,20.7 19.95,20.9Z">
+      <animate attributeName="d" dur="3.6s" begin="walk.begin" keyTimes="0;0.2;1"
+        values="M19.95,19.9C20.05,20.2 20.65,20.26 20.65,20.5C20.65,20.66 20.05,20.7 19.95,20.9Z;M19.95,12.5C20.15,14.5 21.25,14.9 21.25,16.5C21.25,18.22 20.15,18.65 19.95,20.8Z;M19.95,12.5C20.15,14.5 21.25,14.9 21.25,16.5C21.25,18.22 20.15,18.65 19.95,20.8Z"/>
+      <animate attributeName="d" dur="3.5s" begin="run.begin" keyTimes="0;0.15;0.85;1"
+        values="M19.95,12.5C20.15,14.5 21.25,14.9 21.25,16.5C21.25,18.22 20.15,18.65 19.95,20.8Z;M19.95,3.5C20.19,6 21.55,6.5 21.55,8.5C21.55,12.9 20.19,14 19.95,19.5Z;M19.95,3.5C20.19,6 21.55,6.5 21.55,8.5C21.55,12.9 20.19,14 19.95,19.5Z;M19.95,19.9C20.05,20.2 20.65,20.26 20.65,20.5C20.65,20.66 20.05,20.7 19.95,20.9Z"/>
+    </path>
+
+    <path fill="url(#gG)" d="M21.8,19.9C21.9,20.2 22.5,20.26 22.5,20.5C22.5,20.66 21.9,20.7 21.8,20.9Z">
+      <animate attributeName="d" dur="3.6s" begin="walk.begin" keyTimes="0;0.2;1"
+        values="M21.8,19.9C21.9,20.2 22.5,20.26 22.5,20.5C22.5,20.66 21.9,20.7 21.8,20.9Z;M21.8,15C21.95,16.6 22.8,16.92 22.8,18.2C22.8,19.24 21.95,19.5 21.8,20.8Z;M21.8,15C21.95,16.6 22.8,16.92 22.8,18.2C22.8,19.24 21.95,19.5 21.8,20.8Z"/>
+      <animate attributeName="d" dur="3.5s" begin="run.begin" keyTimes="0;0.15;0.85;1"
+        values="M21.8,15C21.95,16.6 22.8,16.92 22.8,18.2C22.8,19.24 21.95,19.5 21.8,20.8Z;M21.8,6C22.03,8.75 23.3,9.3 23.3,11.5C23.3,14.98 22.03,15.85 21.8,20.2Z;M21.8,6C22.03,8.75 23.3,9.3 23.3,11.5C23.3,14.98 22.03,15.85 21.8,20.2Z;M21.8,19.9C21.9,20.2 22.5,20.26 22.5,20.5C22.5,20.66 21.9,20.7 21.8,20.9Z"/>
+    </path>
+  </g>
+</svg>
